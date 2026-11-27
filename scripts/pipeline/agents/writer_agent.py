@@ -23,12 +23,12 @@ _DOMAIN_PROMPTS: Dict[str, str] = {
 
 
 def _build_internal_links(products: list, existing_reviews: list) -> str:
-    """Build a reference table of internal links for alternative products.
+    """Build the ONLY links the writer may use for products.
 
-    Maps product names to their review page URL (if a review exists)
-    or their product slug URL as fallback.
+    Products we sell link to their store page (/shop/<slug>) with the CAD price.
+    Products with a published review link to the review. Everything else is
+    mentioned without a link — we never link to outside retailers.
     """
-    # Build lookup: product name -> review slug
     review_lookup = {}
     for r in existing_reviews:
         if r.get("productName") and r.get("slug"):
@@ -38,14 +38,15 @@ def _build_internal_links(products: list, existing_reviews: list) -> str:
     for p in products:
         name = p["product_name"]
         name_lower = name.lower()
-        product_slug = slugify(name)
+        store = p.get("store") or {}
+        slug = p.get("slug") or slugify(name)
 
-        if name_lower in review_lookup:
-            url = f"/review/{review_lookup[name_lower]}"
-            lines.append(f"- {name}: [{name}]({url}) (review page)")
+        if store.get("enabled") and store.get("price_cad"):
+            lines.append(f"- {name}: [{name}](/shop/{slug}) — sold by TopicalMD, ${store['price_cad']:.2f} CAD (store page; use for the call-to-action)")
+        elif name_lower in review_lookup:
+            lines.append(f"- {name}: [{name}](/review/{review_lookup[name_lower]}) (our review)")
         else:
-            url = f"/review/{product_slug}"
-            lines.append(f"- {name}: [{name}]({url}) (product page)")
+            lines.append(f"- {name}: mention in plain text, NO link (not sold by us and no review yet)")
 
     return "\n".join(lines)
 
@@ -69,6 +70,9 @@ def run(brief: ResearchBrief, outline: ArticleOutline, dry_run: bool = False) ->
                 "price_range": p.get("price_range", ""),
                 "notes": p.get("notes", ""),
                 "form": p.get("form", ""),
+                "size": p.get("size") or (f"{p['size_g']} g" if p.get("size_g") else ""),
+                "sold_by_topicalmd": bool((p.get("store") or {}).get("enabled")),
+                "our_price_cad": (p.get("store") or {}).get("price_cad"),
             }
             for p in brief["relevant_products"][:8]
         ],
@@ -83,7 +87,7 @@ def run(brief: ResearchBrief, outline: ArticleOutline, dry_run: bool = False) ->
                 "key_points": s["key_points"],
                 "target_word_count": s["target_word_count"],
                 "sources_to_cite": s["sources_to_cite"],
-                "affiliate_placement": s["affiliate_placement"],
+                "cta_placement": s.get("cta_placement"),
             }
             for s in outline["sections"]
         ],
@@ -108,7 +112,8 @@ def run(brief: ResearchBrief, outline: ArticleOutline, dry_run: bool = False) ->
 - Title: {outline['title']}
 - Content Type: {outline['content_type']}
 - MINIMUM Word Count: {target_words} words (this is a hard requirement — articles under {int(target_words * 0.85)} words will be rejected)
-- SEO Keywords: {', '.join(brief['keywords'])}
+- PRIMARY search query this article must answer (use it naturally in the title, first paragraph and one H2): {brief.get('target_keyword', '')}
+- Supporting SEO Keywords: {', '.join(brief['keywords'])}
 - Featured Snippet Target: {outline.get('featured_snippet_target') or 'N/A'}
 
 ## Outline Sections
@@ -117,26 +122,21 @@ def run(brief: ResearchBrief, outline: ArticleOutline, dry_run: bool = False) ->
 ## Product Data
 {product_details}
 
-## MANDATORY — Alternative Product Links
-In the Alternatives section, you MUST list these specific products by name and link each one using the EXACT markdown links below. Do NOT write generic alternatives — use THESE products with THESE links:
+## MANDATORY — Product links (the ONLY product links you may use)
 {internal_links}
 
-Example of what the Alternatives section should look like:
-```
-## Alternatives to Consider
-
-- **[Aspercreme Original Pain Relief Cream](/review/aspercreme-original-pain-relief-cream-review)** — Uses trolamine salicylate, a non-NSAID option for those who want...
-- **[Biofreeze Pain Relief Gel](/review/biofreeze-pain-relief-gel-review)** — Menthol-based cooling relief ideal for...
-```
-
-Each alternative should be a bullet point with the linked product name in bold, followed by a brief 1-sentence description of why someone might choose it over the reviewed product.
+Rules for links:
+- Use each link EXACTLY as written above. Never invent a URL. Never link to Amazon or any other retailer.
+- Products marked "sold by TopicalMD" get ONE clear call-to-action in the article (e.g. "Buy Biofreeze Professional 118 ml ($15.99 CAD) in our store"), placed where the outline's cta_placement says, plus a mention in the Alternatives/Where to buy section.
+- Products with "NO link" are discussed by name only.
+- In the Alternatives (or "Where to buy") section list the relevant products as bullets: bold linked name (if a link exists) followed by one sentence on who it suits.
 
 ## Instructions
 - Write in standard Markdown (## for h2, ### for h3, - for bullets, **bold**)
 - Follow the outline section by section — do not skip any section
 - Hit each section's target word count (±10%). The TOTAL article MUST reach {target_words} words minimum.
 - Include E-E-A-T signals: cite real medical sources, demonstrate expertise
-- Place product recommendations naturally with brief mentions of key ingredients
+- Place product recommendations naturally with brief mentions of key ingredients; one sentence near the top must disclose that TopicalMD sells some of these products and that the article was produced with AI assistance
 - Add a medical disclaimer at the end
 - Do NOT fabricate clinical trial data or statistics
 

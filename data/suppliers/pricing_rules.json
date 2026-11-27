@@ -1,0 +1,15 @@
+{
+  "_comment": "Rules used by scripts/suppliers/sync_catalog.py. Edit provider_discount_pct with the actual discount each supplier gives your provider/clinician account.",
+  "provider_discount_pct": {
+    "vitality_depot": 0.0,
+    "orthocanada": 0.0
+  },
+  "undercut_pct": 0.05,
+  "min_margin_pct": 0.20,
+  "min_margin_cad": 3.0,
+  "price_ending": 0.99,
+  "max_price_cad": 120,
+  "min_price_cad": 6,
+  "stale_after_days": 10,
+  "name_match_threshold": 0.86
+}

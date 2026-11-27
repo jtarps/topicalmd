@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Heart } from "lucide-react"
+import Disclosure from "./disclosure"
 
 export default function Footer() {
   return (
@@ -12,7 +13,7 @@ export default function Footer() {
               <span className="font-bold text-xl">TopicalMD</span>
             </Link>
             <p className="text-gray-600">
-              Your trusted medical resource for evidence-based information on topical treatments.
+              Plain-language guides to topical pain relief, and a Canadian store for the products we write about.
             </p>
           </div>
 
@@ -48,11 +49,37 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-bold text-lg mb-4">Medical Resources</h3>
+            <h3 className="font-bold text-lg mb-4">Store</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/medical-advisory-board" className="text-gray-600 hover:text-primary">
-                  Medical Advisory Board
+                <Link href="/shop" className="text-gray-600 hover:text-primary">
+                  Shop All Products
+                </Link>
+              </li>
+              <li>
+                <Link href="/cart" className="text-gray-600 hover:text-primary">
+                  Cart
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-returns" className="text-gray-600 hover:text-primary">
+                  Shipping &amp; Returns
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-gray-600 hover:text-primary">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-lg mb-4">Trust</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className="text-gray-600 hover:text-primary">
+                  About Us
                 </Link>
               </li>
               <li>
@@ -63,27 +90,6 @@ export default function Footer() {
               <li>
                 <Link href="/medical-disclaimer" className="text-gray-600 hover:text-primary">
                   Medical Disclaimer
-                </Link>
-              </li>
-              <li>
-                <Link href="/research-methodology" className="text-gray-600 hover:text-primary">
-                  Research Methodology
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold text-lg mb-4">Company</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/about" className="text-gray-600 hover:text-primary">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-gray-600 hover:text-primary">
-                  Contact
                 </Link>
               </li>
               <li>
@@ -100,9 +106,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-center text-gray-600 text-sm mb-4 md:mb-0">
+        <div className="border-t mt-12 pt-8 space-y-4">
+          <Disclosure compact />
+          <div className="flex flex-col md:flex-row justify-between items-center gap-2">
+            <p className="text-center text-gray-600 text-sm">
               &copy; {new Date().getFullYear()} TopicalMD. All rights reserved.
             </p>
             <p className="text-center text-gray-600 text-sm">

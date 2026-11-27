@@ -12,7 +12,7 @@ const CATEGORIES: Record<string, { title: string; description: string }> = {
   arthritis: {
     title: "Arthritis Pain Relief",
     description:
-      "Expert-reviewed topical treatments for arthritis, including creams, gels, and patches that target joint inflammation and stiffness.",
+      "Topical treatments for arthritis, including creams, gels, and patches that target joint inflammation and stiffness.",
   },
   "muscle-pain": {
     title: "Muscle Pain Relief",

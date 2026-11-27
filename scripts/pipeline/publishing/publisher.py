@@ -7,7 +7,7 @@ from typing import Dict, List, Optional
 
 from slugify import slugify
 
-from scripts.pipeline.config import PIPELINE_VERSION, PUBLISH_THRESHOLD
+from scripts.pipeline.config import PIPELINE_VERSION, PUBLISH_THRESHOLD, WRITER_MODEL
 from scripts.pipeline.models import ArticleOutline, EditResult, ResearchBrief
 from scripts.pipeline.publishing.content_formatter import to_portable_text
 from scripts.pipeline.publishing.image_generator import acquire_image
@@ -123,6 +123,27 @@ def _extract_pros_cons(markdown: str) -> tuple:
     return pros[:8], cons[:8]
 
 
+_CATEGORY_MAP = {
+    "arthritis": "arthritis", "joint-pain": "joint-pain", "joint_pain": "joint-pain", "muscle-pain": "muscle-pain",
+    "muscle_pain": "muscle-pain", "sports": "muscle-pain", "back-pain": "muscle-pain", "neuropathy": "neuropathic-pain",
+    "nerve-pain": "neuropathic-pain", "inflammation": "inflammation",
+}
+
+
+def _categories_for(brief: ResearchBrief) -> list:
+    """Map the brief's domain and product categories onto the site's condition pages."""
+    cats = set()
+    cats.add(_CATEGORY_MAP.get(brief.get("domain", ""), ""))
+    for p in brief.get("relevant_products", []):
+        cats.add(_CATEGORY_MAP.get(p.get("category", ""), ""))
+        cats.add(_CATEGORY_MAP.get(p.get("use_case", ""), ""))
+    text = (brief.get("target_keyword", "") + " " + brief.get("topic", "")).lower()
+    for word, cat in (("arthritis", "arthritis"), ("knee", "joint-pain"), ("joint", "joint-pain"), ("muscle", "muscle-pain"), ("back", "muscle-pain"), ("neuropath", "neuropathic-pain"), ("nerve", "neuropathic-pain"), ("inflamm", "inflammation")):
+        if word in text:
+            cats.add(cat)
+    return sorted(c for c in cats if c)
+
+
 def _build_review_doc(brief: ResearchBrief, outline: ArticleOutline, edit: EditResult, image_ref: Optional[dict], dry_run: bool = False) -> dict:
     """Build a review document mutation."""
     doc_id = f"review-{outline['slug']}"
@@ -140,7 +161,8 @@ def _build_review_doc(brief: ResearchBrief, outline: ArticleOutline, edit: EditR
         "excerpt": _extract_excerpt(edit["final_markdown"]),
         "rating": 4.0,
         "generatedContent": edit["final_markdown"],
-        "sourceModel": "gpt-4o",
+        "sourceModel": WRITER_MODEL,
+        "targetKeyword": brief.get("target_keyword"),
         "content": to_portable_text(edit["final_markdown"]),
         "pros": pros,
         "cons": cons,
@@ -182,7 +204,8 @@ def _build_usecase_doc(brief: ResearchBrief, outline: ArticleOutline, edit: Edit
         "metaDescription": outline["meta_description"],
         "author": "TopicalMD Editorial Team",
         "tags": brief.get("keywords", [])[:5],
-        "categories": [],
+        "categories": _categories_for(brief),
+        "targetKeyword": brief.get("target_keyword"),
         "introduction": to_portable_text(intro_md),
         "content": to_portable_text(edit["final_markdown"]),
         "confidenceScore": edit["confidence_score"],
@@ -193,7 +216,7 @@ def _build_usecase_doc(brief: ResearchBrief, outline: ArticleOutline, edit: Edit
     return doc
 
 
-def _build_comparison_doc(brief: ResearchBrief, outline: ArticleOutline, edit: EditResult, image_ref: Optional[dict]) -> dict:
+def _build_comparison_doc(brief: ResearchBrief, outline: ArticleOutline, edit: EditResult, image_ref: Optional[dict], dry_run: bool = False) -> dict:
     """Build a comparison document mutation."""
     doc_id = f"comparison-{outline['slug']}"
     if edit["confidence_score"] < PUBLISH_THRESHOLD:
@@ -214,9 +237,18 @@ def _build_comparison_doc(brief: ResearchBrief, outline: ArticleOutline, edit: E
         "content": to_portable_text(edit["final_markdown"]),
         "confidenceScore": edit["confidence_score"],
         "pipelineVersion": PIPELINE_VERSION,
+        "targetKeyword": brief.get("target_keyword"),
     }
     if image_ref:
         doc["mainImage"] = image_ref
+    # Link the compared products so the comparison table / cards render with store CTAs
+    product_refs = []
+    for p in brief.get("relevant_products", [])[:4]:
+        ref = _find_product_ref(p["product_name"], dry_run=dry_run)
+        if ref:
+            product_refs.append({"_key": ref["_ref"][:12], "product": ref, "values": {}})
+    if product_refs:
+        doc["products"] = product_refs
     return doc
 
 
@@ -236,6 +268,7 @@ def _build_faq_doc(brief: ResearchBrief, outline: ArticleOutline, edit: EditResu
         "answer": to_portable_text(edit["final_markdown"]),
         "confidenceScore": edit["confidence_score"],
         "pipelineVersion": PIPELINE_VERSION,
+        "targetKeyword": brief.get("target_keyword"),
     }
     return doc
 
@@ -261,20 +294,19 @@ def publish_article(
     content_type = brief["content_type"]
     builder = _BUILDERS.get(content_type, _build_usecase_doc)
 
-    # Acquire image: use product ASIN for reviews, DALL-E for editorial
-    asin = None
-    if brief.get("relevant_products"):
-        asin = brief["relevant_products"][0].get("asin")
+    # Acquire image: supplier/catalog product photo for reviews, generated editorial image otherwise
+    product_image_url = None
+    if content_type == "review" and brief.get("relevant_products"):
+        product_image_url = brief["relevant_products"][0].get("image_url")
 
     image_ref = acquire_image(
         topic=brief["topic"],
         content_type=content_type,
-        asin=asin,
+        product_image_url=product_image_url,
         dry_run=dry_run,
     )
 
-    # _build_review_doc accepts dry_run; others ignore it via **kwargs
-    if content_type == "review":
+    if content_type in ("review", "comparison"):
         doc = builder(brief, outline, edit, image_ref, dry_run=dry_run)
     else:
         doc = builder(brief, outline, edit, image_ref)

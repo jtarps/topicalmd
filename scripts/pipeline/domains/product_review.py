@@ -1,4 +1,4 @@
-"""Product Review domain specialist — Alex Kim, Consumer Health Analyst."""
+"""Product Review domain — reviews and comparisons writer configuration."""
 
 from typing import List
 
@@ -12,7 +12,7 @@ class ProductReviewDomain(BaseDomain):
 
     @property
     def display_name(self) -> str:
-        return "Alex Kim, Consumer Health Analyst"
+        return "TopicalMD Editorial Team — Reviews"
 
     @property
     def categories(self) -> List[str]:

@@ -6,6 +6,8 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import RatingStars from "@/components/rating-stars"
 import ProductInfo from "@/components/product-info"
+import Disclosure from "@/components/disclosure"
+import { STORE } from "@/lib/store-config"
 import RelatedContent from "@/components/related-content"
 import ArticleRating from "@/components/article-rating"
 import { AlertTriangle, CheckCircle, XCircle, Info } from "lucide-react"
@@ -45,33 +47,31 @@ export default async function ReviewPage({ params }: Props) {
     notFound()
   }
 
-  const reviewSchema = {
+  const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Review",
-    name: review.title,
-    reviewBody: review.excerpt,
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: review.rating,
-      bestRating: 5,
-    },
-    author: {
-      "@type": "Organization",
-      name: "TopicalMD Editorial Team",
-    },
-    itemReviewed: review.product
+    "@type": "Article",
+    headline: review.title,
+    description: review.excerpt,
+    author: { "@type": "Organization", name: "TopicalMD Editorial Team", url: `${STORE.siteUrl}/editorial-policy` },
+    publisher: { "@type": "Organization", name: "TopicalMD", url: STORE.siteUrl },
+    dateModified: review.publishedAt || undefined,
+    about: review.product
       ? {
           "@type": "Product",
           name: review.product.name,
           brand: review.product.brand ? { "@type": "Brand", name: review.product.brand } : undefined,
-          offers: review.product.price
+          ...(review.product.storeEnabled && review.product.priceCad
             ? {
-                "@type": "Offer",
-                price: review.product.price.replace(/[^0-9.]/g, ""),
-                priceCurrency: "USD",
-                url: review.product.affiliateLink || undefined,
+                offers: {
+                  "@type": "Offer",
+                  price: review.product.priceCad.toFixed(2),
+                  priceCurrency: "CAD",
+                  availability: review.product.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+                  url: `${STORE.siteUrl}/shop/${review.product.slug}`,
+                  seller: { "@type": "Organization", name: "TopicalMD" },
+                },
               }
-            : undefined,
+            : {}),
         }
       : undefined,
   }
@@ -80,7 +80,7 @@ export default async function ReviewPage({ params }: Props) {
     <div className="container mx-auto px-4 py-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <div className="medical-breadcrumb">
         <Link href="/" className="medical-breadcrumb-item">
@@ -99,7 +99,7 @@ export default async function ReviewPage({ params }: Props) {
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-primary">{review.title}</h1>
           <div className="flex items-center mb-4">
             <RatingStars rating={review.rating} />
-            <span className="ml-2 text-gray-600">{review.rating}/5</span>
+            <span className="ml-2 text-gray-600">{review.rating}/5 editorial score</span>
           </div>
           <div className="medical-info mb-6">
             <div className="flex items-start">
@@ -119,6 +119,8 @@ export default async function ReviewPage({ params }: Props) {
             </div>
           )}
         </header>
+
+        <Disclosure />
 
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2">
@@ -187,7 +189,11 @@ export default async function ReviewPage({ params }: Props) {
             <div className="medical-card p-4">
               <h3 className="text-lg font-bold mb-2">About This Review</h3>
               <p className="text-sm text-gray-600 mb-4">
-                Reviewed by the TopicalMD Editorial Team. Last updated: {new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}.
+                Written by the TopicalMD Editorial Team with AI assistance.
+                {review.publishedAt && ` Last updated: ${new Date(review.publishedAt).toLocaleDateString("en-CA", { month: "long", year: "numeric" })}.`}
+                {review.reviewedBy?.name
+                  ? ` Medically reviewed by ${review.reviewedBy.name}${review.reviewedBy.credentials ? `, ${review.reviewedBy.credentials}` : ""}.`
+                  : " Not yet checked by a credentialed reviewer."}
               </p>
               <div className="flex items-center">
                 <div className="w-12 h-12 rounded-full bg-blue-100 mr-3 flex items-center justify-center text-blue-600 font-bold text-sm">

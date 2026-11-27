@@ -1,134 +1,206 @@
-"""Stage 1 — Research Agent: detects content gaps and builds a research brief."""
+"""Stage 1 — Research Agent: turns the keyword backlog into research briefs.
+
+Topic selection is demand-driven: we take the highest-priority keywords from
+data/keywords.json that no existing document already targets (tracked via the
+`targetKeyword` field in Sanity), then ask the LLM only to shape each one into a
+brief. If the backlog is exhausted the agent falls back to CMS gap analysis.
+"""
 
 import json
 import logging
-from pathlib import Path
-from typing import List
+import re
+from typing import List, Optional
 
 from scripts.pipeline.agents.base_agent import call_llm, load_prompt
-from scripts.pipeline.config import AFFILIATE_PRODUCTS_PATH, RESEARCH_MODEL
+from scripts.pipeline.config import KEYWORDS_PATH, PRODUCTS_PATH, RESEARCH_MODEL
 from scripts.pipeline.models import ResearchBrief
 from scripts.pipeline.publishing import sanity_client
 from scripts.pipeline.publishing.sanity_queries import (
     CONTENT_COUNTS_BY_TYPE,
+    COVERED_TARGET_KEYWORDS,
     EXISTING_COMPARISON_SLUGS,
+    EXISTING_FAQ_SLUGS,
     EXISTING_REVIEW_SLUGS,
     EXISTING_USECASE_SLUGS,
     PRODUCTS_WITHOUT_REVIEWS,
+    STORE_PRODUCTS,
 )
 
 log = logging.getLogger(__name__)
 
 
-def _load_affiliate_products() -> list:
-    with open(AFFILIATE_PRODUCTS_PATH, "r") as f:
+def _load_products() -> list:
+    with open(PRODUCTS_PATH, "r") as f:
         data = json.load(f)
     return data.get("products", [])
 
 
-def _gather_gaps(dry_run: bool = False) -> dict:
-    """Query Sanity for content gaps. In dry_run mode, return empty placeholders."""
-    if dry_run:
-        return {
-            "products_without_reviews": [],
-            "content_counts": {"reviews": 0, "useCases": 0, "comparisons": 0, "faqs": 0},
-            "existing_usecase_slugs": [],
-            "existing_review_slugs": [],
-            "existing_comparison_slugs": [],
-        }
-
+def _load_keywords() -> list:
     try:
+        with open(KEYWORDS_PATH, "r") as f:
+            return json.load(f).get("keywords", [])
+    except FileNotFoundError:
+        log.warning("No keyword backlog at %s — run scripts/build_keywords.py", KEYWORDS_PATH)
+        return []
+
+
+def _gather_state(dry_run: bool = False) -> dict:
+    """Query Sanity for what already exists. In dry_run mode, return empty placeholders."""
+    empty = {
+        "products_without_reviews": [],
+        "content_counts": {},
+        "existing_slugs": [],
+        "covered_keywords": [],
+        "store_products": [],
+    }
+    if dry_run:
+        return empty
+    try:
+        slugs = []
+        for q in (EXISTING_USECASE_SLUGS, EXISTING_REVIEW_SLUGS, EXISTING_COMPARISON_SLUGS, EXISTING_FAQ_SLUGS):
+            slugs.extend(sanity_client.query(q) or [])
         return {
-            "products_without_reviews": sanity_client.query(PRODUCTS_WITHOUT_REVIEWS),
-            "content_counts": sanity_client.query(CONTENT_COUNTS_BY_TYPE),
-            "existing_usecase_slugs": sanity_client.query(EXISTING_USECASE_SLUGS),
-            "existing_review_slugs": sanity_client.query(EXISTING_REVIEW_SLUGS),
-            "existing_comparison_slugs": sanity_client.query(EXISTING_COMPARISON_SLUGS),
+            "products_without_reviews": sanity_client.query(PRODUCTS_WITHOUT_REVIEWS) or [],
+            "content_counts": sanity_client.query(CONTENT_COUNTS_BY_TYPE) or {},
+            "existing_slugs": slugs,
+            "covered_keywords": [k.lower() for k in (sanity_client.query(COVERED_TARGET_KEYWORDS) or []) if k],
+            "store_products": sanity_client.query(STORE_PRODUCTS) or [],
         }
-    except Exception as e:
-        log.warning("Could not query Sanity for gaps: %s — using affiliate data only", e)
-        return {
-            "products_without_reviews": [],
-            "content_counts": {},
-            "existing_usecase_slugs": [],
-            "existing_review_slugs": [],
-            "existing_comparison_slugs": [],
-        }
+    except Exception as e:  # noqa: BLE001
+        log.warning("Could not query Sanity: %s — using keyword backlog only", e)
+        return empty
+
+
+def _slug_covers_keyword(keyword: str, slugs: List[str]) -> bool:
+    """Cheap heuristic: a keyword is covered if most of its words appear in an existing slug."""
+    words = [w for w in re.findall(r"[a-z0-9]+", keyword.lower()) if len(w) > 2 and w not in {"the", "for", "and", "with", "you", "can", "does", "how", "what", "best", "vs", "review"}]
+    if not words:
+        return False
+    for slug in slugs:
+        hits = sum(1 for w in words if w in slug)
+        if hits >= max(2, int(len(words) * 0.75)):
+            return True
+    return False
+
+
+def _pick_keywords(keywords: list, state: dict, domain_filter: str, n: int) -> list:
+    covered = set(state["covered_keywords"])
+    picked = []
+    for kw in keywords:
+        if domain_filter != "all" and kw.get("domain") != domain_filter:
+            continue
+        if kw["keyword"].lower() in covered:
+            continue
+        if _slug_covers_keyword(kw["keyword"], state["existing_slugs"]):
+            continue
+        picked.append(kw)
+        if len(picked) >= n:
+            break
+    return picked
+
+
+def _product_summary(products: list) -> list:
+    out = []
+    for p in products:
+        st = p.get("store") or {}
+        out.append(
+            {
+                "product_name": p["product_name"],
+                "brand": p.get("brand", ""),
+                "category": p.get("category", ""),
+                "use_case": p.get("use_case", ""),
+                "active_ingredient": p.get("active_ingredient", ""),
+                "mechanism": p.get("mechanism", ""),
+                "sold_in_store": bool(st.get("enabled")),
+                "price_cad": st.get("price_cad"),
+            }
+        )
+    return out
 
 
 def run(
     domain_filter: str = "all",
     dry_run: bool = False,
+    max_briefs: int = 3,
 ) -> tuple:
     """Run the research agent.
 
     Returns (list[ResearchBrief], total_tokens_used).
     """
-    products = _load_affiliate_products()
-    gaps = _gather_gaps(dry_run=dry_run)
+    products = _load_products()
+    keywords = _load_keywords()
+    state = _gather_state(dry_run=dry_run)
+    product_lookup = {p["product_name"]: p for p in products}
+    brand_lookup = {}
+    for p in products:
+        brand_lookup.setdefault((p.get("brand") or "").lower(), []).append(p)
 
-    product_summary = json.dumps(
-        [
-            {
-                "product_name": p["product_name"],
-                "brand": p["brand"],
-                "category": p.get("category", ""),
-                "use_case": p.get("use_case", ""),
-                "mechanism": p.get("mechanism", ""),
-                "asin": p.get("asin", ""),
-            }
-            for p in products
-        ],
-        indent=2,
-    )
+    picked = _pick_keywords(keywords, state, domain_filter, max_briefs)
+    mode = "keywords" if picked else "gaps"
+    log.info("Research mode: %s (%d backlog keywords, %d already covered)", mode, len(keywords), len(state["covered_keywords"]))
 
-    user_prompt = f"""Here is the current content inventory and available product data.
+    if picked:
+        task = f"""## Target keywords (one article each, in this order)
+{json.dumps(picked, indent=2)}
 
-## Content Gaps from CMS
-Products without reviews: {json.dumps(gaps['products_without_reviews'][:20], indent=2)}
-Content counts: {json.dumps(gaps['content_counts'], indent=2)}
-Existing use-case slugs: {json.dumps(gaps['existing_usecase_slugs'][:30])}
-Existing review slugs: {json.dumps(gaps['existing_review_slugs'][:30])}
-Existing comparison slugs: {json.dumps(gaps['existing_comparison_slugs'][:30])}
+For EACH keyword produce one brief. Keep content_type and domain exactly as given.
+Set target_keyword to the keyword string exactly as given.
+Set target_product to the single product name (from the catalog) when content_type is "review", otherwise null.
+Choose relevant_products from the catalog by product_name; prefer products with sold_in_store = true where they genuinely fit, but never exclude a better-fitting product just because we do not sell it."""
+    else:
+        task = f"""## No uncovered keywords remain — fall back to content gaps
+Products without reviews: {json.dumps(state['products_without_reviews'][:20], indent=2)}
+Content counts: {json.dumps(state['content_counts'], indent=2)}
+Existing slugs: {json.dumps(state['existing_slugs'][:60])}
 
-## Available Products
-{product_summary}
+Suggest exactly {max_briefs} high-priority articles. Favour reviews of products with sold_in_store = true that have no review yet. Set target_keyword to the realistic search query the article should rank for."""
+
+    user_prompt = f"""Here is the product catalog and the current task.
+
+## Product catalog
+{json.dumps(_product_summary(products), indent=2)}
 
 ## Domain filter
-Only suggest content for domain: {domain_filter}
-(If "all", suggest across all domains.)
+{domain_filter}
 
-## Task
-Analyze the gaps and suggest exactly 3 high-priority articles to create. For each article provide:
-- topic: the article title
+{task}
+
+For each article provide:
+- topic: a specific, click-worthy article title that answers the query (not a generic headline)
 - content_type: one of "review", "best-for", "comparison", "faq"
 - domain: one of "joint_pain", "muscle_pain", "product_review"
 - target_product: product name if a review, otherwise null
-- keywords: list of 3-5 SEO keywords
-- gap_reason: why this content is needed (1 sentence)
-- relevant_products: list of product_name strings (5-8) to include
+- target_keyword: the exact search query the article is written to answer
+- keywords: 3-5 supporting SEO keywords/phrases
+- gap_reason: one sentence on why this content is worth writing
+- relevant_products: list of 2-8 product_name strings from the catalog
 
-Return a JSON object with a single key "briefs" containing the array of 3 objects."""
+Return a JSON object with a single key "briefs" containing the array."""
 
     system = load_prompt("research_system.txt")
     result = call_llm(system, user_prompt, json_mode=True, model=RESEARCH_MODEL)
     raw_briefs = result["content"].get("briefs", [])
 
-    # Enrich each brief with full product data
-    product_lookup = {p["product_name"]: p for p in products}
     briefs: List[ResearchBrief] = []
-    for rb in raw_briefs:
-        relevant = [
-            product_lookup[name]
-            for name in rb.get("relevant_products", [])
-            if name in product_lookup
-        ]
+    for i, rb in enumerate(raw_briefs[:max_briefs]):
+        relevant = []
+        for name in rb.get("relevant_products", []):
+            if name in product_lookup:
+                relevant.append(product_lookup[name])
+            elif name.lower() in brand_lookup:
+                relevant.extend(brand_lookup[name.lower()][:2])
+        # dedupe preserving order
+        seen = set()
+        relevant = [p for p in relevant if not (p["product_name"] in seen or seen.add(p["product_name"]))]
+
+        kw_src = picked[i] if i < len(picked) else {}
         briefs.append(
             ResearchBrief(
                 topic=rb["topic"],
-                content_type=rb["content_type"],
-                domain=rb["domain"],
+                content_type=kw_src.get("content_type") or rb["content_type"],
+                domain=kw_src.get("domain") or rb["domain"],
                 target_product=rb.get("target_product"),
+                target_keyword=(kw_src.get("keyword") or rb.get("target_keyword") or rb["topic"]).lower(),
                 keywords=rb.get("keywords", []),
                 gap_reason=rb.get("gap_reason", ""),
                 relevant_products=relevant,

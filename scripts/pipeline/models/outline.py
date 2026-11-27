@@ -9,7 +9,7 @@ class OutlineSection(TypedDict):
     key_points: List[str]
     target_word_count: int
     sources_to_cite: List[str]      # URLs or publication names
-    affiliate_placement: Optional[str]  # e.g. "product CTA after paragraph 2"
+    cta_placement: Optional[str]    # e.g. "store CTA for Biofreeze after paragraph 2"
 
 
 class ArticleOutline(TypedDict):

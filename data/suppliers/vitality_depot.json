@@ -1,0 +1,425 @@
+{
+  "supplier": "vitality_depot",
+  "display_name": "Vitality Depot",
+  "count": 22,
+  "listings": [
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "2590",
+      "supplier_sku": "MM-500",
+      "name": "Motion Medicine 500ml Jar/Tub",
+      "brand": "Motion Medicine",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/motion-medicine-500ml-jar-tub-hn0d/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2590/images/8608/mm-500__44295.1780501576.450.800.jpg?c=2",
+      "retail_cad": 99.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 544.3,
+      "gtin": "621838880505",
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:01Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3745",
+      "supplier_sku": "RRF-105",
+      "name": "Towel Free 5 x 11 Hot & Cold Pack by Rapid Aid",
+      "brand": null,
+      "url": "https://vitalitydepot.ca/hot-cold-packs/towel-free-5-x-11-hot-cold-pack-by-rapid-aid/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3745/images/8644/RRF-105-with-box__34396.1783086384.450.800.jpg?c=2",
+      "retail_cad": 16.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "hot-cold-packs"
+      ],
+      "fetched_at": "2026-11-27T13:09:02Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3044",
+      "supplier_sku": "BIO-5C3OZ",
+      "name": "Biofreeze Professional Roll-on 3 oz / 89 ml",
+      "brand": "Biofreeze",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/biofreeze-professional-roll-on-3-oz-89-ml/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3044/images/7142/bio-5c3oz__60267.1726631370.450.800.jpg?c=2",
+      "retail_cad": 19.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 113.4,
+      "gtin": "731124000491",
+      "description": "Biofreeze roll-on gel features a roller ball that applies easily to the skin for a mess free application. Biofreeze gel can be used on any part of the body and features all natural ingredients.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:04Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3043",
+      "supplier_sku": "BIO-5C4OZ",
+      "name": "Biofreeze Professional Gel 4 oz / 118 ml tube",
+      "brand": "Biofreeze",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/biofreeze-professional-gel-4-oz-118-ml-tube/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3043/images/7140/BIO-Pro-4oz-Gel-Colorless__05316.1700805621.450.800.jpg?c=2",
+      "retail_cad": 15.96,
+      "list_cad": 19.95,
+      "in_stock": true,
+      "weight_g": 136.1,
+      "gtin": "731124000484",
+      "description": "Shop for Biofreeze Professional Gel Tube 4 oz / 118 ml at Vitality Depot. Healthcare discounts are available. Free Canada-wide shipping at $99.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:10Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3036",
+      "supplier_sku": "CYD-C4ozE",
+      "name": "Cryoderm Cold 4 oz bottle",
+      "brand": "Cryoderm",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-cold-4-oz-bottle/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3036/images/8829/c4oz__71133.1794462125.450.800.jpg?c=2",
+      "retail_cad": 21.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 136.1,
+      "gtin": null,
+      "description": "Buy Cryoderm cold 4 oz bottles at Vitality Depot.  Free Canada-wide shipping at $99. Healthcare discounts available - sign up for a free account today.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:11Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "1351",
+      "supplier_sku": "bio-5c16oz",
+      "name": "Biofreeze Professional Gel Pump Bottle 16 oz",
+      "brand": "Biofreeze",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/biofreeze-professional-gel-pump-bottle-16-oz/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/1351/images/8709/biofreeze-professional-canada-16-oz-pump__77514.1794461778.450.800.png?c=2",
+      "retail_cad": 65.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 521.6,
+      "gtin": "731124000521",
+      "description": "Shop for Biofreeze Gel Pump 16oz - Professional Formula at Vitality Depot. Healthcare discounts are available. Free Canada-wide shipping at just $99!",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:12Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3037",
+      "supplier_sku": "CYD-C3ozE",
+      "name": "Cryoderm Cold 3 oz Roll-on",
+      "brand": "Cryoderm",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-cold-3-oz-roll-on/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3037/images/8831/C3oz-no-lid__05903.1794462131.450.800.jpg?c=2",
+      "retail_cad": 21.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 136.1,
+      "gtin": null,
+      "description": "Cryoderm cold 3 oz roll-on allows you to apply this topical pain gel without getting your hands dirty. Ideal for athletes, the gym and travel",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:16Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "2589",
+      "supplier_sku": "mm-120e",
+      "name": "Motion Medicine 120g Tube",
+      "brand": "Motion Medicine",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/motion-medicine-120g-tube/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2589/images/8606/mm-120-tube__02406.1783360587.450.800.jpg?c=2",
+      "retail_cad": 31.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 181.4,
+      "gtin": "621838880994",
+      "description": "Motion Medicine topical remedy is a revolutionary healing cream scientifically formulated with all-natural ingredients,  designed to relieve and prevent muscle and joint pain due to inflammation and arthritis. It enhances circulation and exerts anti-inflammatory, antioxidant, pain relief, as well as cartilage and tissue repair activities.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:17Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3746",
+      "supplier_sku": "RRF-128",
+      "name": "Towel Free 8 x 12 Hot & Cold Pack by Rapid Aid",
+      "brand": null,
+      "url": "https://vitalitydepot.ca/hot-cold-packs/towel-free-8-x-12-hot-cold-pack-by-rapid-aid/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3746/images/8643/FFR-128-with-box__79746.1783086288.450.800.jpg?c=2",
+      "retail_cad": 20.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "hot-cold-packs"
+      ],
+      "fetched_at": "2026-11-27T13:09:22Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3587",
+      "supplier_sku": "MSK-16PM500",
+      "name": "Medistik Professional Ice 500 ml Pump",
+      "brand": "Medistik",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-ice-500-ml-pump/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3587/images/8367/MSK-16PM500__34570.1741668009.450.800.jpg?c=2",
+      "retail_cad": 44.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:25Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3751",
+      "supplier_sku": "CYD-H4oz",
+      "name": "Cryoderm Heat 4 oz Bottle",
+      "brand": "Cryoderm",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-heat-4-oz-bottle/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3751/images/8837/H4oz__04379.1794462147.450.800.jpg?c=2",
+      "retail_cad": 20.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:29Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3038",
+      "supplier_sku": "CYD-CS4OZE",
+      "name": "Cryoderm Cold 4 oz Spray",
+      "brand": "Cryoderm",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-cold-4-oz-spray/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3038/images/8834/CS4oz__91008.1794462139.450.800.jpg?c=2",
+      "retail_cad": 21.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 158.8,
+      "gtin": null,
+      "description": "CryoDerm Cold Spray in 4 oz spray bottles. Convenient mess-free application. Vitality Depot offers a large selection of CryoDerm Cold Therapy and Heat products online.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:30Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3586",
+      "supplier_sku": "MSK-16RO89",
+      "name": "Medistik Professional Ice Roll-on",
+      "brand": "Medistik",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-ice-roll-on/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3586/images/8366/MSK-16RO89__72036.1738820370.450.800.jpg?c=2",
+      "retail_cad": 24.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:31Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3583",
+      "supplier_sku": "MSK-46SK58",
+      "name": "Medistik Professional Dual Action Stick",
+      "brand": "Medistik",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-dual-action-stick/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3583/images/8363/MSK-46SK59__03418.1795732805.450.800.jpg?c=2",
+      "retail_cad": 22.45,
+      "list_cad": 24.95,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:32Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "2518",
+      "supplier_sku": "fis-250g",
+      "name": "Fisiocrem SOLUGEL Tube 250 gram",
+      "brand": null,
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-solugel-tube-250-gram/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2518/images/7551/fis-250g-fisiocrem-tube-250g__18744.1740462261.450.800.jpg?c=2",
+      "retail_cad": 35.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 294.8,
+      "gtin": "8420893001618",
+      "description": "Buy Fisiocrem SOLUGEL pain relief gel in 250-gram tubes at Vitality Depot. Healthcare discounts available - sign up online. Free shipping at $99.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:36Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3584",
+      "supplier_sku": "MSK-22SP118",
+      "name": "Medistik Professional Dual Action Spray",
+      "brand": "Medistik",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-dual-action-spray/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3584/images/8364/MSK-22SP118__33981.1738820371.450.800.jpg?c=2",
+      "retail_cad": 24.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:38Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3457",
+      "supplier_sku": "FIS-700G",
+      "name": "Fisiocrem 700 g Pump",
+      "brand": null,
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-700-g-pump/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3457/images/8091/Fisiocrem_Pump_700g--Main__11392.1740462263.450.800.jpg?c=2",
+      "retail_cad": 89.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 793.8,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:39Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3039",
+      "supplier_sku": "CYD-H3oz",
+      "name": "Cryoderm Heat 3 oz Roll-on",
+      "brand": "Cryoderm",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-heat-3-oz-roll-on/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3039/images/8836/H3oz__10648.1794462144.450.800.jpg?c=2",
+      "retail_cad": 20.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 113.4,
+      "gtin": null,
+      "description": "Buy Cryoderm Heat topical pain relief in 3 oz Roll-ons at Vitality Depot. Healthcare discounts available - sign up online. Free Canada-wide shipping at $99.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:41Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3729",
+      "supplier_sku": "ZAX-120mlE",
+      "name": "Zax's Pain Cream 120 ml Tube",
+      "brand": null,
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/zax-s-pain-cream-120-ml-tube/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3729/images/9093/ZAKs__97013.1795672201.450.800.jpg?c=2",
+      "retail_cad": 24.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:42Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "3585",
+      "supplier_sku": "MSK-16SP118",
+      "name": "Medistik Professional Natural Cold Spray",
+      "brand": "Medistik",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-natural-cold-spray/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3585/images/8365/MSK-16SP118__83800.1738820371.450.800.jpg?c=2",
+      "retail_cad": 24.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 453.6,
+      "gtin": null,
+      "description": null,
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:46Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "2517",
+      "supplier_sku": "fis-60g",
+      "name": "Fisiocrem  SOLUGEL Tube 60 gram",
+      "brand": null,
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-solugel-tube-60-gram/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2517/images/8842/tube-60g__51882.1794462165.450.800.jpg?c=2",
+      "retail_cad": 18.75,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 68.0,
+      "gtin": "8420893001601",
+      "description": "Buy Fisiocrem Solugel pain relief gel in 60-gram tubes at Vitality Depot. Healthcare discounts available - sign up online. Free Canada-wide shipping at $99.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:47Z"
+    },
+    {
+      "supplier": "vitality_depot",
+      "supplier_product_id": "2502",
+      "supplier_sku": "CYD-M4oz",
+      "name": "CryoDerm Magnesium Calming Cream - 4 oz Bottle",
+      "brand": "Cryoderm",
+      "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-magnesium-calming-cream-4-oz-bottle/",
+      "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2502/images/8839/2__39068.1794462157.450.800.jpg?c=2",
+      "retail_cad": 29.95,
+      "list_cad": null,
+      "in_stock": true,
+      "weight_g": 113.4,
+      "gtin": null,
+      "description": "CryoDerm Magnesium Calming Cream is made with Pure Dead Sea Salts. When used in conjunction with massage can assist in relaxation and sound sleep.",
+      "categories": [
+        "analgesics-and-pain-creams"
+      ],
+      "fetched_at": "2026-11-27T13:09:49Z"
+    }
+  ]
+}

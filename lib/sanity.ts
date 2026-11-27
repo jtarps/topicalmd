@@ -1,6 +1,6 @@
 import { createClient } from "next-sanity"
 
-const client = createClient({
+export const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || process.env.SANITY_DATASET || "production",
   apiVersion: "2023-05-03",
@@ -11,7 +11,7 @@ const client = createClient({
 // Homepage data
 export async function getHomepageData() {
   try {
-    return client.fetch(`{
+    return await client.fetch(`{
       "featuredReviews": *[_type == "review"] | order(publishedAt desc) [0...3] {
         _id,
         title,
@@ -73,7 +73,7 @@ export async function getAllReviewSlugs() {
 
 export async function getReview(slug: string) {
   try {
-    return client.fetch(
+    return await client.fetch(
       `
       *[_type == "review" && slug.current == $slug][0] {
         _id,
@@ -82,14 +82,24 @@ export async function getReview(slug: string) {
         excerpt,
         mainImage,
         rating,
+        publishedAt,
+        reviewedBy,
         content,
         product->{
+          _id,
           name,
           image,
           price,
-          affiliateLink,
           brand,
-          size
+          size,
+          activeIngredient,
+          shortDescription,
+          "slug": slug.current,
+          storeEnabled,
+          priceCad,
+          compareAtPriceCad,
+          inStock,
+          externalImageUrl,
         },
         pros,
         cons,
@@ -124,7 +134,7 @@ export async function getAllUseCaseSlugs() {
 
 export async function getUseCase(slug: string) {
   try {
-    return client.fetch(
+    return await client.fetch(
       `
       *[_type == "useCase" && slug.current == $slug][0] {
         _id,
@@ -140,9 +150,15 @@ export async function getUseCase(slug: string) {
           name,
           image,
           price,
-          rating,
-          "slug": *[_type == "review" && references(^._id)][0].slug.current,
-          excerpt
+          brand,
+          shortDescription,
+          "reviewSlug": *[_type == "review" && references(^._id)][0].slug.current,
+          "slug": slug.current,
+          storeEnabled,
+          priceCad,
+          compareAtPriceCad,
+          inStock,
+          externalImageUrl,
         },
         "relatedContent": *[_type in ["review", "useCase", "comparison", "ingredient", "faq"] && references(^._id)] {
           _id,
@@ -173,7 +189,7 @@ export async function getAllComparisonSlugs() {
 
 export async function getComparison(slug: string) {
   try {
-    return client.fetch(
+    return await client.fetch(
       `
       *[_type == "comparison" && slug.current == $slug][0] {
         _id,
@@ -188,9 +204,14 @@ export async function getComparison(slug: string) {
           "name": product->name,
           "image": product->image,
           "price": product->price,
-          "affiliateLink": product->affiliateLink,
           "brand": product->brand,
           "size": product->size,
+          "slug": product->slug.current,
+          "storeEnabled": product->storeEnabled,
+          "priceCad": product->priceCad,
+          "compareAtPriceCad": product->compareAtPriceCad,
+          "inStock": product->inStock,
+          "externalImageUrl": product->externalImageUrl,
           values
         },
         criteria,
@@ -228,7 +249,7 @@ export async function getAllIngredientSlugs() {
 
 export async function getIngredient(slug: string) {
   try {
-    return client.fetch(
+    return await client.fetch(
       `
       *[_type == "ingredient" && slug.current == $slug][0] {
         _id,
@@ -271,7 +292,7 @@ export async function getAllFaqSlugs() {
 
 export async function getFaq(slug: string) {
   try {
-    return client.fetch(
+    return await client.fetch(
       `
       *[_type == "faq" && slug.current == $slug][0] {
         _id,
@@ -304,7 +325,7 @@ export async function getFaq(slug: string) {
 // Condition category pages - find use cases by category slug
 export async function getUseCasesByCategory(categorySlug: string) {
   try {
-    return client.fetch(
+    return await client.fetch(
       `
       {
         "useCases": *[_type == "useCase" && $categorySlug in categories] | order(publishedAt desc) {
@@ -320,9 +341,15 @@ export async function getUseCasesByCategory(categorySlug: string) {
           name,
           image,
           price,
-          affiliateLink,
           brand,
-          "slug": *[_type == "review" && references(^._id)][0].slug.current
+          shortDescription,
+          "reviewSlug": *[_type == "review" && references(^._id)][0].slug.current,
+          "slug": slug.current,
+          storeEnabled,
+          priceCad,
+          compareAtPriceCad,
+          inStock,
+          externalImageUrl,
         },
         "relatedReviews": *[_type == "review" && $categorySlug in product->useCases[]->categories] | order(publishedAt desc) [0...6] {
           _id,
@@ -345,7 +372,7 @@ export async function getUseCasesByCategory(categorySlug: string) {
 // Get all products for comparison tool
 export async function getAllProducts() {
   try {
-    return client.fetch(`
+    return await client.fetch(`
       *[_type == "product"] | order(name asc) {
         _id,
         name,
@@ -355,8 +382,14 @@ export async function getAllProducts() {
         size,
         form,
         activeIngredient,
-        affiliateLink,
         OTC,
+        "slug": slug.current,
+          storeEnabled,
+          priceCad,
+          compareAtPriceCad,
+          inStock,
+          externalImageUrl,
+        "reviewSlug": *[_type == "review" && references(^._id)][0].slug.current,
         "ingredients": ingredients[]->{ _id, title, "slug": slug.current }
       }
     `)
@@ -369,7 +402,7 @@ export async function getAllProducts() {
 // Get all content for reviews page
 export async function getAllReviews() {
   try {
-    return client.fetch(`
+    return await client.fetch(`
       *[_type == "review"] | order(publishedAt desc) {
         _id,
         title,
@@ -391,7 +424,7 @@ export async function getAllReviews() {
 // Get all content for best-for page
 export async function getAllUseCases() {
   try {
-    return client.fetch(`
+    return await client.fetch(`
       *[_type == "useCase"] | order(publishedAt desc) {
         _id,
         title,
@@ -410,7 +443,7 @@ export async function getAllUseCases() {
 // Get all content for comparisons page
 export async function getAllComparisons() {
   try {
-    return client.fetch(`
+    return await client.fetch(`
       *[_type == "comparison"] | order(publishedAt desc) {
         _id,
         title,
@@ -428,7 +461,7 @@ export async function getAllComparisons() {
 // Get all content for ingredients page
 export async function getAllIngredients() {
   try {
-    return client.fetch(`
+    return await client.fetch(`
       *[_type == "ingredient"] | order(title asc) {
         _id,
         title,
@@ -447,7 +480,7 @@ export async function getAllIngredients() {
 // Get all content for FAQs page
 export async function getAllFaqs() {
   try {
-    return client.fetch(`
+    return await client.fetch(`
       *[_type == "faq"] | order(publishedAt desc) {
         _id,
         title,
@@ -457,6 +490,128 @@ export async function getAllFaqs() {
     `)
   } catch (error) {
     console.error("Error fetching all FAQs:", error)
+    return []
+  }
+}
+
+
+// ── Store ────────────────────────────────────────────────────────────────
+const STORE_PRODUCT_PROJECTION = `
+  _id,
+  name,
+  "slug": slug.current,
+  image,
+  externalImageUrl,
+  shortDescription,
+  brand,
+  size,
+  form,
+  activeIngredient,
+  mechanism,
+  category,
+  OTC,
+  notes,
+  storeEnabled,
+  priceCad,
+  compareAtPriceCad,
+  sku,
+  gtin,
+  inStock,
+  weightGrams,
+  shipsTo,
+  supplier,
+  "ingredients": ingredients[]->{ _id, title, "slug": slug.current },
+  "reviewSlug": *[_type == "review" && references(^._id)][0].slug.current,
+  "relatedContent": *[_type in ["review", "useCase", "comparison"] && references(^._id)] | order(publishedAt desc) [0...6] {
+    _id,
+    title,
+    "slug": slug.current,
+    _type
+  }
+`
+
+export type StoreProduct = {
+  _id: string
+  name: string
+  slug: string
+  image?: any
+  externalImageUrl?: string
+  shortDescription?: string
+  brand?: string
+  size?: string
+  form?: string
+  activeIngredient?: string
+  mechanism?: string
+  category?: string
+  OTC?: boolean
+  notes?: string
+  storeEnabled?: boolean
+  priceCad?: number
+  compareAtPriceCad?: number
+  sku?: string
+  gtin?: string
+  inStock?: boolean
+  weightGrams?: number
+  shipsTo?: string[]
+  supplier?: string
+  ingredients?: Array<{ _id: string; title: string; slug: string }>
+  reviewSlug?: string
+  relatedContent?: Array<{ _id: string; title: string; slug: string; _type: string }>
+}
+
+export async function getStoreProducts(): Promise<StoreProduct[]> {
+  try {
+    return await client.fetch(
+      `*[_type == "product" && storeEnabled == true && defined(priceCad)] | order(inStock desc, brand asc, name asc) { ${STORE_PRODUCT_PROJECTION} }`,
+    )
+  } catch (error) {
+    console.error("Error fetching store products:", error)
+    return []
+  }
+}
+
+export async function getStoreProductSlugs(): Promise<string[]> {
+  try {
+    return await client.fetch(`*[_type == "product" && storeEnabled == true && defined(slug.current)].slug.current`)
+  } catch (error) {
+    console.error("Error fetching store product slugs:", error)
+    return []
+  }
+}
+
+export async function getStoreProduct(slug: string): Promise<StoreProduct | null> {
+  try {
+    return await client.fetch(`*[_type == "product" && slug.current == $slug][0] { ${STORE_PRODUCT_PROJECTION} }`, { slug })
+  } catch (error) {
+    console.error(`Error fetching store product ${slug}:`, error)
+    return null
+  }
+}
+
+export async function getFeaturedStoreProducts(limit = 4): Promise<StoreProduct[]> {
+  try {
+    return await client.fetch(
+      `*[_type == "product" && storeEnabled == true && inStock == true && defined(priceCad)] | order(brand asc, name asc) [0...$limit] { ${STORE_PRODUCT_PROJECTION} }`,
+      { limit },
+    )
+  } catch (error) {
+    console.error("Error fetching featured store products:", error)
+    return []
+  }
+}
+
+/** Server-side price lookup used by checkout — never trust client prices. */
+export async function getProductsForCheckout(ids: string[]) {
+  if (!ids.length) return []
+  try {
+    return await client.fetch(
+      `*[_type == "product" && _id in $ids && storeEnabled == true && defined(priceCad)] {
+        _id, name, "slug": slug.current, priceCad, inStock, sku, supplier, supplierSku, supplierUrl, supplierCostCad, weightGrams, externalImageUrl, image
+      }`,
+      { ids },
+    )
+  } catch (error) {
+    console.error("Error fetching products for checkout:", error)
     return []
   }
 }

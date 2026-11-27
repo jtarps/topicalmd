@@ -1,0 +1,1775 @@
+{
+  "_comment": "Demand backlog for the content pipeline. The research agent takes the highest-priority keywords not yet covered (tracked via targetKeyword on Sanity documents). Regenerate with scripts/build_keywords.py or edit by hand.",
+  "count": 170,
+  "keywords": [
+    {
+      "keyword": "best anti inflammatory cream over the counter canada",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Myoflex",
+        "Aspercreme"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cooling gel for sore muscles after workout",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Cryoderm",
+        "Medistik"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for knee arthritis canada",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Lakota",
+        "Myoflex",
+        "Motion Medicine"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for plantar fasciitis",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Voltaren",
+        "Biofreeze",
+        "Penetrex"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best muscle rub for back pain",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Rub A535",
+        "Tiger Balm",
+        "Icy Hot"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain cream for neuropathy in feet",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Zostrix",
+        "Salonpas",
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain relief cream for arthritis in hands",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Aspercreme",
+        "Zostrix"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best topical for sciatica pain",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Biofreeze",
+        "Voltaren",
+        "Salonpas"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best topical pain relief for neck and shoulder pain",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Tiger Balm",
+        "Salonpas"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze professional vs regular biofreeze",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze vs icy hot",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze",
+        "Icy Hot"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze vs tiger balm",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze",
+        "Tiger Balm"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "cryoderm vs biofreeze",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Cryoderm",
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "diclofenac gel vs ibuprofen gel",
+      "content_type": "comparison",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren gel vs oral ibuprofen for knee pain",
+      "content_type": "comparison",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren vs biofreeze",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Voltaren",
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren vs rub a535",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Voltaren",
+        "Rub A535"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you take ibuprofen with voltaren gel",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use a heating pad with biofreeze",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use a heating pad with voltaren gel",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use biofreeze and voltaren together",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Biofreeze",
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren gel with blood thinners",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "do you need a prescription for diclofenac gel in canada",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "does biofreeze work for arthritis",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "how long does biofreeze last",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "how long does voltaren take to work",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "how often can you apply voltaren gel",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "is diclofenac gel better than pills",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "what is the difference between biofreeze professional and biofreeze",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "what is the difference between voltaren and voltaren extra strength",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "where to buy biofreeze professional in canada",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze professional gel review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze roll on review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "cryoderm cold therapy review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "motion medicine cream review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren emulgel extra strength review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 1,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for runners knee",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for tennis elbow",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Voltaren",
+        "Penetrex",
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best natural pain relief cream",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Arnicare",
+        "Lakota",
+        "Tiger Balm",
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain cream for massage therapists to use on clients",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Cryoderm",
+        "Medistik",
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain cream for seniors with arthritis",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Lakota",
+        "Aspercreme"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain cream to buy in bulk for a clinic",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Cryoderm",
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain relief patch canada",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Salonpas",
+        "Icy Hot",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best pain relief roll on",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Cryoderm",
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "arnica gel vs voltaren",
+      "content_type": "comparison",
+      "domain": "joint_pain",
+      "products": [
+        "Arnicare",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "bengay vs icy hot",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Bengay",
+        "Icy Hot"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "lakota vs voltaren",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Lakota",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "lidocaine patch vs voltaren gel",
+      "content_type": "comparison",
+      "domain": "joint_pain",
+      "products": [
+        "Salonpas",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "medistik vs biofreeze",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Medistik",
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "menthol vs capsaicin cream",
+      "content_type": "comparison",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Zostrix"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "motion medicine vs voltaren",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Motion Medicine",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "myoflex vs voltaren",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Myoflex",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "penetrex vs voltaren",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Penetrex",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "rub a535 vs antiphlogistine",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Rub A535",
+        "Antiphlogistine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "salonpas vs voltaren",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Salonpas",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren vs aspercreme arthritis",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [
+        "Voltaren",
+        "Aspercreme"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can diabetics use biofreeze on feet",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can diabetics use voltaren gel",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can kids use voltaren gel",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you put voltaren gel on your knee and take advil",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use biofreeze on children",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use biofreeze on your face or neck",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use biofreeze while pregnant",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren gel and biofreeze on the same day",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren gel on a sprained ankle",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren gel on your neck",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren gel while pregnant",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren on your back",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "cryoderm price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "cryoderm side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does biofreeze help plantar fasciitis",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does biofreeze work for sciatica",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does icy hot or biofreeze work better",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Icy Hot",
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does rub a535 work for arthritis",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does voltaren gel thin your blood",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does voltaren work for muscle pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "does voltaren work for sciatica",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how does capsaicin cream work and how long until it helps",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Zostrix"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how many grams of voltaren per application",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how much voltaren gel is too much",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use biofreeze",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use cryoderm",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use lakota",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use medistik",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use motion medicine",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use myoflex",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use rub a535",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use tiger balm",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use voltaren",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is biofreeze good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is biofreeze good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is cryoderm good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is cryoderm good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is lakota good for back pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is lakota good for knee pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is medistik good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is medistik good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is motion medicine good for back pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is motion medicine good for knee pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is myoflex good for back pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is myoflex good for knee pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is rub a535 anti inflammatory",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is rub a535 good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is rub a535 good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is tiger balm good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is tiger balm good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is voltaren covered by insurance in canada",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is voltaren gel safe for seniors",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is voltaren good for back pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is voltaren good for knee pain",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "lakota price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "lakota side effects",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "lidocaine patch vs lidocaine cream which is better",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Salonpas"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "medistik price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "medistik side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "motion medicine price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "motion medicine side effects",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "myoflex price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "myoflex side effects",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "pain relief cream safe with high blood pressure",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Biofreeze",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "pain relief cream safe with kidney disease",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Biofreeze",
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "rub a535 price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "rub a535 side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "tiger balm for arthritis does it work",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "tiger balm price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "tiger balm side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "topical pain relief that does not smell",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Voltaren",
+        "Penetrex",
+        "Aspercreme"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren side effects",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "what does menthol do for pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Icy Hot"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "what percentage diclofenac is voltaren extra strength",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "where to buy cryoderm in canada",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "where to buy medistik in canada",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "where to buy motion medicine",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "why does biofreeze burn",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "arnicare gel review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Arnicare"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "cryoderm heat review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "lakota arthritis roll on review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "medistik dual action review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "medistik ice review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "myoflex extra strength review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "penetrex review does it work",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Penetrex"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "rub a535 extra strength review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "salonpas lidocaine patch review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Salonpas"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "tiger balm red vs white review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for carpal tunnel pain",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Biofreeze",
+        "Penetrex"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for frozen shoulder pain",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for golfers elbow",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Voltaren",
+        "Penetrex"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for hip bursitis",
+      "content_type": "best-for",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren",
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for shin splints",
+      "content_type": "best-for",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Rub A535"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best way to apply biofreeze roll on vs gel",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "biofreeze ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use arnica gel every day",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Arnicare"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use biofreeze after a massage",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use pain relief cream before a massage",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze",
+        "Cryoderm"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "cryoderm ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Cryoderm"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "does biofreeze expire",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "is biofreeze safe for dogs",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Biofreeze"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "lakota ingredients explained",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Lakota"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "medistik ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Medistik"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "motion medicine ingredients explained",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Motion Medicine"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "myoflex ingredients explained",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Myoflex"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "rub a535 ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Rub A535"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "tiger balm ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Tiger Balm"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "voltaren ingredients explained",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "antiphlogistine rub a535 ice review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Antiphlogistine"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "blue emu cream review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Blue Emu"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "zostrix capsaicin cream review",
+      "content_type": "review",
+      "domain": "product_review",
+      "products": [
+        "Zostrix"
+      ],
+      "priority": 3,
+      "region": "CA"
+    }
+  ]
+}

@@ -21,9 +21,9 @@ import sys
 import requests
 from slugify import slugify
 
-# Import affiliate manager
+# Import product catalog
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from affiliate_manager import AffiliateProductManager
+from catalog_manager import ProductCatalog
 from markdown_to_portable_text import markdown_to_portable_text
 
 load_dotenv()
@@ -41,8 +41,8 @@ SANITY_HEADERS = {
     "Authorization": f"Bearer {SANITY_TOKEN}"
 }
 
-# Initialize affiliate manager
-affiliate_manager = AffiliateProductManager("data/affiliate_products.json")
+# Initialize product catalog
+catalog = ProductCatalog("data/products.json")
 
 # Set your OpenAI API key here or export it as an environment variable
 # openai.api_key = os.getenv("OPENAI_API_KEY") or "your-api-key-here"
@@ -119,7 +119,7 @@ existing_blogs = {f.name for f in Path(output_dir).glob("blog_*.md")}
 # Product management functions
 def find_or_create_product(product_data, pair_key):
     """
-    Find existing product in Sanity or create a new one with affiliate link.
+    Find existing product in Sanity or create a new one with store fields.
     Returns the product document ID.
     """
     product_name = product_data['product_name']
@@ -142,14 +142,12 @@ def find_or_create_product(product_data, pair_key):
     except Exception as e:
         print(f"  ⚠️  Error querying for product: {e}")
     
-    # Get affiliate link
-    affiliate_info = affiliate_manager.find_affiliate_link(product_name, brand)
-    affiliate_link = affiliate_info['affiliate_link'] if affiliate_info else None
-    
-    if affiliate_link:
-        print(f"  ✓ Found affiliate link for {product_name}")
+    # Store info from the catalog (price, slug) — the store is our only monetisation
+    store = catalog.store_info(product_name, brand) or {}
+    if store.get("enabled"):
+        print(f"  ✓ Sold in store: {product_name} (${store.get('price_cad')} CAD)")
     else:
-        print(f"  ⚠️  No affiliate link found for {product_name}")
+        print(f"  ℹ️  Not sold in store yet: {product_name}")
     
     # Create new product
     product_slug = slugify(product_name)
@@ -172,7 +170,9 @@ def find_or_create_product(product_data, pair_key):
                     "size": f"{product_data.get('size_g', '')}g" if product_data.get('size_g') else '',
                     "OTC": product_data.get('otc_rx', '').upper() == 'OTC',
                     "isGeneric": product_data.get('is_generic', False),
-                    "affiliateLink": affiliate_link,
+                    "slug": {"_type": "slug", "current": product_slug},
+                    "storeEnabled": bool(store.get("enabled")),
+                    "priceCad": store.get("price_cad"),
                     "region": [r.strip() for r in product_data.get('available_in', '').split(',')] if product_data.get('available_in') else []
                 }
             }

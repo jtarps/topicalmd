@@ -1,17 +1,24 @@
-import Image from "next/image"
-import { urlForImage } from "@/lib/sanity-image"
-import { Check, X, ShoppingCart } from "lucide-react"
+import { Check, X } from "lucide-react"
 import Link from "next/link"
+import ProductImage from "@/components/store/product-image"
+import Price from "@/components/store/price"
+import AddToCartButton from "@/components/store/add-to-cart-button"
+import { productImageUrl } from "@/lib/product-image"
 
 type ComparisonTableProps = {
   products: Array<{
     _id: string
     name: string
     image?: any
+    externalImageUrl?: string
     price?: string
-    affiliateLink?: string
     brand?: string
     size?: string
+    slug?: string
+    storeEnabled?: boolean
+    priceCad?: number
+    compareAtPriceCad?: number
+    inStock?: boolean
     values: Record<string, any>
   }>
   criteria: Array<{
@@ -33,37 +40,44 @@ export default function ComparisonTable({ products, criteria }: ComparisonTableP
         <thead>
           <tr className="bg-gray-50">
             <th className="p-4 text-left border"></th>
-            {products.map((product) => (
-              <th key={product._id} className="p-4 text-center border">
-                <div className="flex flex-col items-center space-y-2">
-                  {product.image && (
+            {products.map((product) => {
+              const sellable = Boolean(product.storeEnabled && product.priceCad && product.slug)
+              return (
+                <th key={product._id} className="p-4 text-center border">
+                  <div className="flex flex-col items-center space-y-2">
                     <div className="relative h-16 w-16 mx-auto">
-                      <Image
-                        src={urlForImage(product.image).url() || "/placeholder.svg"}
-                        alt={product.name}
-                        fill
-                        className="object-contain"
-                        sizes="64px"
-                      />
+                      <ProductImage product={product} sizes="64px" />
                     </div>
-                  )}
-                  <span className="font-medium">{product.name}</span>
-                  {product.brand && <span className="text-xs text-gray-500">{product.brand}</span>}
-                  {product.price && <span className="text-sm text-gray-600">{product.price}</span>}
-                  {product.affiliateLink && (
-                    <a
-                      href={product.affiliateLink}
-                      target="_blank"
-                      rel="sponsored nofollow noopener"
-                      className="mt-2 flex items-center justify-center gap-1 px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-                    >
-                      <ShoppingCart className="h-3 w-3" />
-                      Check Price
-                    </a>
-                  )}
-                </div>
-              </th>
-            ))}
+                    {sellable ? (
+                      <Link href={`/shop/${product.slug}`} className="font-medium hover:text-primary">
+                        {product.name}
+                      </Link>
+                    ) : (
+                      <span className="font-medium">{product.name}</span>
+                    )}
+                    {product.brand && <span className="text-xs text-gray-500">{product.brand}</span>}
+                    {sellable ? (
+                      <>
+                        <Price priceCad={product.priceCad} compareAtPriceCad={product.compareAtPriceCad} size="sm" />
+                        <AddToCartButton
+                          size="sm"
+                          product={{
+                            _id: product._id,
+                            slug: product.slug as string,
+                            name: product.name,
+                            priceCad: product.priceCad,
+                            inStock: product.inStock,
+                            imageUrl: productImageUrl(product, 200, 200),
+                          }}
+                        />
+                      </>
+                    ) : (
+                      product.price && <span className="text-sm text-gray-600">{product.price}</span>
+                    )}
+                  </div>
+                </th>
+              )
+            })}
           </tr>
         </thead>
         <tbody>
@@ -72,7 +86,7 @@ export default function ComparisonTable({ products, criteria }: ComparisonTableP
               <td className="p-4 font-medium border">{criterion.name}</td>
               {products.map((product) => (
                 <td key={`${product._id}-${criterion._id}`} className="p-4 text-center border">
-                  {renderValue(product.values[criterion.key], criterion.type)}
+                  {renderValue(product.values?.[criterion.key], criterion.type)}
                 </td>
               ))}
             </tr>

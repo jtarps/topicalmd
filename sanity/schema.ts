@@ -130,116 +130,281 @@ const review = {
       type: "string",
       description: "Version of the content pipeline that generated this document",
     },
+    {
+      name: "targetKeyword",
+      title: "Target Keyword",
+      type: "string",
+      description: "Primary search query this article was written to answer (set by the pipeline)",
+    },
+    {
+      name: "reviewedBy",
+      title: "Medically Reviewed By",
+      type: "object",
+      description: "Leave empty until a credentialed reviewer has checked this article",
+      fields: [
+        { name: "name", title: "Name", type: "string" },
+        { name: "credentials", title: "Credentials", type: "string", description: "e.g. RPh, PT, RMT" },
+        { name: "reviewedAt", title: "Reviewed At", type: "date" },
+      ],
+    },
   ],
 }
 
-// Product schema
+// Product schema — products TopicalMD sells directly (fulfilled via supplier)
 const product = {
   name: "product",
   title: "Products",
   type: "document",
+  groups: [
+    { name: "info", title: "Product Info", default: true },
+    { name: "store", title: "Store & Pricing" },
+    { name: "supplier", title: "Supplier" },
+  ],
   fields: [
     {
       name: "name",
       title: "Name",
       type: "string",
+      group: "info",
+      validation: (Rule: any) => Rule.required(),
+    },
+    {
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      group: "info",
+      options: { source: "name", maxLength: 96 },
       validation: (Rule: any) => Rule.required(),
     },
     {
       name: "image",
       title: "Image",
       type: "image",
+      group: "info",
       options: {
         hotspot: true,
       },
     },
     {
+      name: "externalImageUrl",
+      title: "External Image URL",
+      type: "url",
+      group: "info",
+      description: "Fallback image URL from the supplier catalog when no Sanity image is uploaded",
+    },
+    {
+      name: "shortDescription",
+      title: "Short Description",
+      type: "text",
+      rows: 3,
+      group: "info",
+    },
+    {
       name: "price",
-      title: "Price",
+      title: "Price Range (display text)",
       type: "string",
+      group: "info",
+      description: "Legacy free-text price range used in articles, e.g. $15-$25",
     },
     {
       name: "brand",
       title: "Brand",
       type: "string",
+      group: "info",
     },
     {
       name: "size",
       title: "Size",
       type: "string",
-    },
-    {
-      name: "affiliateLink",
-      title: "Affiliate Link",
-      type: "url",
-    },
-    {
-      name: "asin",
-      title: "Amazon ASIN",
-      type: "string",
+      group: "info",
     },
     {
       name: "activeIngredient",
       title: "Active Ingredient",
       type: "string",
+      group: "info",
     },
     {
       name: "mechanism",
       title: "Mechanism of Action",
       type: "string",
+      group: "info",
     },
     {
       name: "category",
       title: "Category",
       type: "string",
+      group: "info",
     },
     {
       name: "useCases",
       title: "Use Cases",
       type: "array",
+      group: "info",
       of: [{ type: "reference", to: [{ type: "useCase" }] }],
     },
     {
       name: "form",
       title: "Form",
       type: "string",
+      group: "info",
     },
     {
       name: "applicationType",
       title: "Application Type",
       type: "string",
+      group: "info",
     },
     {
       name: "ingredients",
       title: "Ingredients",
       type: "array",
+      group: "info",
       of: [{ type: "reference", to: [{ type: "ingredient" }] }],
     },
     {
       name: "OTC",
       title: "OTC",
       type: "boolean",
+      group: "info",
     },
     {
       name: "isGeneric",
       title: "Generic",
       type: "boolean",
+      group: "info",
     },
     {
       name: "notes",
       title: "Notes",
       type: "text",
+      group: "info",
     },
     {
       name: "region",
       title: "Available Regions",
       type: "array",
+      group: "info",
       of: [{ type: "string" }],
       options: {
         layout: "tags",
       },
-    }
+    },
+    // ── Store & pricing ──────────────────────────────────────────────
+    {
+      name: "storeEnabled",
+      title: "Sold in TopicalMD store",
+      type: "boolean",
+      group: "store",
+      initialValue: false,
+    },
+    {
+      name: "priceCad",
+      title: "Our Price (CAD)",
+      type: "number",
+      group: "store",
+      validation: (Rule: any) => Rule.min(0).precision(2),
+    },
+    {
+      name: "compareAtPriceCad",
+      title: "Compare-at Price (CAD)",
+      type: "number",
+      group: "store",
+      description: "Supplier retail / MSRP shown struck through",
+      validation: (Rule: any) => Rule.min(0).precision(2),
+    },
+    {
+      name: "sku",
+      title: "SKU",
+      type: "string",
+      group: "store",
+    },
+    {
+      name: "gtin",
+      title: "GTIN / UPC",
+      type: "string",
+      group: "store",
+    },
+    {
+      name: "inStock",
+      title: "In Stock",
+      type: "boolean",
+      group: "store",
+      initialValue: true,
+    },
+    {
+      name: "weightGrams",
+      title: "Shipping Weight (g)",
+      type: "number",
+      group: "store",
+    },
+    {
+      name: "shipsTo",
+      title: "Ships To",
+      type: "array",
+      group: "store",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      initialValue: ["CA"],
+    },
+    // ── Supplier ─────────────────────────────────────────────────────
+    {
+      name: "supplier",
+      title: "Supplier",
+      type: "string",
+      group: "supplier",
+      options: {
+        list: [
+          { title: "Vitality Depot", value: "vitality_depot" },
+          { title: "Other", value: "other" },
+        ],
+      },
+    },
+    {
+      name: "supplierSku",
+      title: "Supplier SKU",
+      type: "string",
+      group: "supplier",
+    },
+    {
+      name: "supplierProductId",
+      title: "Supplier Product ID",
+      type: "string",
+      group: "supplier",
+    },
+    {
+      name: "supplierUrl",
+      title: "Supplier Product URL",
+      type: "url",
+      group: "supplier",
+    },
+    {
+      name: "supplierRetailCad",
+      title: "Supplier Public Price (CAD)",
+      type: "number",
+      group: "supplier",
+    },
+    {
+      name: "supplierCostCad",
+      title: "Our Cost at Supplier (CAD)",
+      type: "number",
+      group: "supplier",
+      description: "Provider-account price we pay when placing the order",
+    },
+    {
+      name: "supplierLastSynced",
+      title: "Supplier Last Synced",
+      type: "datetime",
+      group: "supplier",
+    },
   ],
+  preview: {
+    select: { title: "name", subtitle: "brand", media: "image", price: "priceCad", enabled: "storeEnabled" },
+    prepare({ title, subtitle, media, price, enabled }: any) {
+      const tag = enabled ? `$${price ?? "?"} CAD` : "not in store"
+      return { title, subtitle: [subtitle, tag].filter(Boolean).join(" · "), media }
+    },
+  },
 }
 
 // Use Case schema
@@ -355,6 +520,23 @@ const useCase = {
       title: "Pipeline Version",
       type: "string",
       description: "Version of the content pipeline that generated this document",
+    },
+    {
+      name: "targetKeyword",
+      title: "Target Keyword",
+      type: "string",
+      description: "Primary search query this article was written to answer (set by the pipeline)",
+    },
+    {
+      name: "reviewedBy",
+      title: "Medically Reviewed By",
+      type: "object",
+      description: "Leave empty until a credentialed reviewer has checked this article",
+      fields: [
+        { name: "name", title: "Name", type: "string" },
+        { name: "credentials", title: "Credentials", type: "string", description: "e.g. RPh, PT, RMT" },
+        { name: "reviewedAt", title: "Reviewed At", type: "date" },
+      ],
     },
   ],
 }
@@ -519,6 +701,23 @@ const comparison = {
       title: "Pipeline Version",
       type: "string",
       description: "Version of the content pipeline that generated this document",
+    },
+    {
+      name: "targetKeyword",
+      title: "Target Keyword",
+      type: "string",
+      description: "Primary search query this article was written to answer (set by the pipeline)",
+    },
+    {
+      name: "reviewedBy",
+      title: "Medically Reviewed By",
+      type: "object",
+      description: "Leave empty until a credentialed reviewer has checked this article",
+      fields: [
+        { name: "name", title: "Name", type: "string" },
+        { name: "credentials", title: "Credentials", type: "string", description: "e.g. RPh, PT, RMT" },
+        { name: "reviewedAt", title: "Reviewed At", type: "date" },
+      ],
     },
   ],
 }
@@ -698,6 +897,23 @@ const faq = {
       title: "Pipeline Version",
       type: "string",
       description: "Version of the content pipeline that generated this document",
+    },
+    {
+      name: "targetKeyword",
+      title: "Target Keyword",
+      type: "string",
+      description: "Primary search query this article was written to answer (set by the pipeline)",
+    },
+    {
+      name: "reviewedBy",
+      title: "Medically Reviewed By",
+      type: "object",
+      description: "Leave empty until a credentialed reviewer has checked this article",
+      fields: [
+        { name: "name", title: "Name", type: "string" },
+        { name: "credentials", title: "Credentials", type: "string", description: "e.g. RPh, PT, RMT" },
+        { name: "reviewedAt", title: "Reviewed At", type: "date" },
+      ],
     },
   ],
 }

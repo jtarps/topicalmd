@@ -1,4 +1,4 @@
-"""Image acquisition — fetches product images from Amazon or generates editorial images via DALL-E 3."""
+"""Image acquisition — downloads catalog product photos or generates editorial images via DALL-E 3."""
 
 import logging
 from typing import Optional
@@ -39,47 +39,18 @@ _DALLE_PROMPTS = {
 }
 
 
-def fetch_product_image(asin: str) -> Optional[bytes]:
-    """Try to download a product image from Amazon using the ASIN.
-
-    Fetches the product page and extracts the Open Graph image URL, then downloads it.
-    Returns image bytes or None.
-    """
-    if not asin:
+def fetch_product_image(image_url: str) -> Optional[bytes]:
+    """Download the product photo referenced in our catalog (usually the supplier's CDN)."""
+    if not image_url:
         return None
-
-    product_url = f"https://www.amazon.com/dp/{asin}"
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-        "Accept": "text/html",
-    }
-
     try:
-        resp = requests.get(product_url, headers=headers, timeout=10, allow_redirects=True)
-        if resp.status_code != 200:
-            log.warning("Amazon page returned %d for ASIN %s", resp.status_code, asin)
-            return None
-
-        # Extract og:image or main product image from HTML
-        import re
-        og_match = re.search(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)["\']', resp.text)
-        if not og_match:
-            # Try the landing image pattern
-            og_match = re.search(r'"hiRes":"(https://m\.media-amazon\.com/images/I/[^"]+)"', resp.text)
-        if not og_match:
-            og_match = re.search(r'"large":"(https://m\.media-amazon\.com/images/I/[^"]+)"', resp.text)
-
-        if og_match:
-            img_url = og_match.group(1)
-            img_resp = requests.get(img_url, headers=headers, timeout=10)
-            if img_resp.status_code == 200 and len(img_resp.content) > 1000:
-                log.info("Fetched product image from Amazon for ASIN %s", asin)
-                return img_resp.content
-
+        resp = requests.get(image_url, timeout=20, headers={"User-Agent": "TopicalMD-pipeline/2.0"})
+        if resp.status_code == 200 and len(resp.content) > 1000 and resp.headers.get("Content-Type", "").startswith("image/"):
+            log.info("Fetched product image %s", image_url)
+            return resp.content
+        log.warning("Product image fetch returned %s for %s", resp.status_code, image_url)
     except requests.RequestException as e:
-        log.warning("Failed to fetch Amazon page for ASIN %s: %s", asin, e)
-
-    log.warning("Could not fetch Amazon image for ASIN %s", asin)
+        log.warning("Failed to fetch product image %s: %s", image_url, e)
     return None
 
 
@@ -113,10 +84,10 @@ def generate_editorial_image(topic: str, content_type: str) -> Optional[bytes]:
 def acquire_image(
     topic: str,
     content_type: str,
-    asin: Optional[str] = None,
+    product_image_url: Optional[str] = None,
     dry_run: bool = False,
 ) -> Optional[dict]:
-    """Get an image — from Amazon for products, DALL-E for editorial — and upload to Sanity.
+    """Get an image — the catalog product photo for reviews, DALL-E for editorial — and upload to Sanity.
 
     Returns a Sanity image reference dict like {"_type": "image", "asset": {"_type": "reference", "_ref": "image-..."}}
     or None if no image could be acquired.
@@ -124,11 +95,11 @@ def acquire_image(
     image_bytes: Optional[bytes] = None
     filename = "image.jpg"
 
-    # Strategy 1: use product image from Amazon if ASIN is available
-    if asin:
-        image_bytes = fetch_product_image(asin)
+    # Strategy 1: use the product photo from our catalog / supplier feed
+    if product_image_url:
+        image_bytes = fetch_product_image(product_image_url)
         if image_bytes:
-            filename = f"product-{asin}.jpg"
+            filename = "product-photo.jpg"
 
     # Strategy 2: generate editorial image via DALL-E
     if image_bytes is None:

@@ -20,6 +20,7 @@ GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 RESEARCH_MODEL = os.getenv("RESEARCH_MODEL", "google/gemini-2.0-flash")
 OUTLINE_MODEL = os.getenv("OUTLINE_MODEL", "google/gemini-2.0-flash")
 WRITER_MODEL = os.getenv("WRITER_MODEL", "anthropic/claude-sonnet-4-5-20250929")
+SITE_URL = os.getenv("NEXT_PUBLIC_SITE_URL", "https://topicalmd.com")
 EDITOR_MODEL = os.getenv("EDITOR_MODEL", "anthropic/claude-sonnet-4-5-20250929")
 
 # Legacy fallback (used if no provider-specific key is available)
@@ -40,11 +41,12 @@ MAX_ARTICLES_PER_RUN = int(os.getenv("MAX_ARTICLES_PER_RUN", "3"))
 PROJECT_ROOT = _project_root
 SCRIPTS_DIR = _project_root / "scripts"
 DATA_DIR = _project_root / "data"
-AFFILIATE_PRODUCTS_PATH = DATA_DIR / "affiliate_products.json"
+PRODUCTS_PATH = DATA_DIR / "products.json"
+KEYWORDS_PATH = DATA_DIR / "keywords.json"
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 
 # ── Pipeline metadata ──────────────────────────────────────────────────────
-PIPELINE_VERSION = "1.1.0"
+PIPELINE_VERSION = "2.0.0"
 
 # ── Active domains (add new domain module names here) ──────────────────────
 ACTIVE_DOMAINS = ["joint_pain", "muscle_pain", "product_review"]
@@ -63,6 +65,5 @@ COST_PER_1K_OUTPUT_TOKENS = {
 COST_PER_DALLE_IMAGE = 0.04         # DALL-E 3 1024x1024
 
 # ── Image settings ─────────────────────────────────────────────────────────
-AMAZON_IMAGE_BASE = "https://m.media-amazon.com/images/I"
 DALLE_IMAGE_SIZE = "1024x1024"
 DALLE_IMAGE_QUALITY = "standard"

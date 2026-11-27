@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import ProductCard from "@/components/product-card"
 import RelatedContent from "@/components/related-content"
+import Disclosure from "@/components/disclosure"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -60,13 +61,15 @@ export default async function UseCasePage({ params }: Props) {
           )}
         </header>
 
+        <Disclosure />
+
         <PortableTextRenderer value={useCase.introduction} className="prose max-w-none mb-12" />
 
         {useCase.recommendedProducts && useCase.recommendedProducts.length > 0 && (
           <section className="mb-12">
             <h2 className="text-2xl font-bold mb-6">Recommended Products</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {useCase.recommendedProducts.map((product) => (
+              {useCase.recommendedProducts.map((product: any) => (
                 <ProductCard key={product._id} product={product} />
               ))}
             </div>

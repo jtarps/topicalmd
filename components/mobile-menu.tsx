@@ -79,6 +79,12 @@ export default function MobileMenu() {
           )}
 
           <nav className="flex flex-col items-center space-y-8 p-8">
+            <Link href="/shop" className="text-xl font-medium text-gray-900" onClick={() => setIsOpen(false)}>
+              Shop
+            </Link>
+            <Link href="/cart" className="text-xl font-medium text-gray-900" onClick={() => setIsOpen(false)}>
+              Cart
+            </Link>
             <Link href="/reviews" className="text-xl font-medium text-gray-900" onClick={() => setIsOpen(false)}>
               Reviews
             </Link>

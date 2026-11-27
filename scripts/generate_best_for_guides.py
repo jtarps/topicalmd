@@ -103,7 +103,7 @@ USE_CASES = [
 
 
 def load_products():
-    with open("data/affiliate_products.json") as f:
+    with open("data/products.json") as f:
         data = json.load(f)
     return data["products"]
 

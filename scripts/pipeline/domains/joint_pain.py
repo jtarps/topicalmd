@@ -1,4 +1,4 @@
-"""Joint Pain domain specialist — Dr. Sarah Chen, Rheumatology Writer."""
+"""Joint Pain domain — arthritis and joint-pain writer configuration."""
 
 from typing import List
 
@@ -12,7 +12,7 @@ class JointPainDomain(BaseDomain):
 
     @property
     def display_name(self) -> str:
-        return "Dr. Sarah Chen, Rheumatology Writer"
+        return "TopicalMD Editorial Team — Joint Pain"
 
     @property
     def categories(self) -> List[str]:

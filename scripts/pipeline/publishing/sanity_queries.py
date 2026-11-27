@@ -3,8 +3,8 @@
 # Products that have no review document pointing at them
 PRODUCTS_WITHOUT_REVIEWS = """
 *[_type == "product"]{
-  _id, name, brand, category, activeIngredient
-} | order(name asc)
+  _id, name, brand, category, activeIngredient, storeEnabled, priceCad, "slug": slug.current
+} | order(storeEnabled desc, name asc)
 [!(_id in *[_type == "review"].product._ref)]
 """
 
@@ -16,7 +16,8 @@ CONTENT_COUNTS_BY_TYPE = """
   "comparisons": count(*[_type == "comparison"]),
   "faqs": count(*[_type == "faq"]),
   "ingredients": count(*[_type == "ingredient"]),
-  "products": count(*[_type == "product"])
+  "products": count(*[_type == "product"]),
+  "storeProducts": count(*[_type == "product" && storeEnabled == true])
 }
 """
 
@@ -35,11 +36,28 @@ EXISTING_COMPARISON_SLUGS = """
 *[_type == "comparison"].slug.current
 """
 
+# Existing FAQ slugs
+EXISTING_FAQ_SLUGS = """
+*[_type == "faq"].slug.current
+"""
+
+# Keywords already covered by any content document (published or draft)
+COVERED_TARGET_KEYWORDS = """
+*[_type in ["review", "useCase", "comparison", "faq"] && defined(targetKeyword)].targetKeyword
+"""
+
 # All products with their basic info (for research agent)
 ALL_PRODUCTS = """
 *[_type == "product"]{
-  _id, name, brand, category, activeIngredient, mechanism
+  _id, name, brand, category, activeIngredient, mechanism, storeEnabled, priceCad, "slug": slug.current
 } | order(name asc)
+"""
+
+# Products currently sold in the store (for writer CTAs)
+STORE_PRODUCTS = """
+*[_type == "product" && storeEnabled == true && defined(priceCad)]{
+  _id, name, brand, priceCad, inStock, size, activeIngredient, "slug": slug.current
+} | order(brand asc, name asc)
 """
 
 # Use-case categories currently covered
@@ -50,15 +68,15 @@ USECASE_CATEGORIES = """
 # Find a product by exact name (case-insensitive)
 PRODUCT_BY_NAME = """
 *[_type == "product" && lower(name) == lower($name)][0]{
-  _id, name, brand
+  _id, name, brand, "slug": slug.current, storeEnabled, externalImageUrl
 }
 """
 
 # Find a product by partial name match (for fuzzy lookups)
 PRODUCT_BY_NAME_CONTAINS = """
 *[_type == "product" && lower(name) match lower($term)]{
-  _id, name, brand
-} | order(name asc)[0..4]
+  _id, name, brand, "slug": slug.current, storeEnabled, externalImageUrl
+} | order(storeEnabled desc, name asc)[0..4]
 """
 
 # All existing reviews with their slugs and product names (for internal linking)

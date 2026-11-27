@@ -2,12 +2,17 @@ import Link from "next/link"
 import { Heart } from "lucide-react"
 import MobileMenu from "./mobile-menu"
 import SearchBar from "./search-bar"
+import CartLink from "./store/cart-link"
+import { STORE, formatCad } from "@/lib/store-config"
 
 export default function Header() {
   return (
     <header className="border-b shadow-sm">
       <div className="bg-primary text-white py-1 px-4 text-center text-sm">
-        <p>Expert-reviewed information on topical treatments and pain relief</p>
+        <p>
+          Topical pain relief, shipped across {STORE.shipsToLabel}. Free shipping on orders over{" "}
+          {formatCad(STORE.freeShippingThresholdCad)}.
+        </p>
       </div>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
@@ -17,6 +22,9 @@ export default function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
+            <Link href="/shop" className="text-gray-700 hover:text-primary font-medium">
+              Shop
+            </Link>
             <Link href="/reviews" className="text-gray-700 hover:text-primary font-medium">
               Reviews
             </Link>
@@ -34,8 +42,9 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-3">
             <SearchBar />
+            <CartLink />
             <MobileMenu />
           </div>
         </div>
@@ -61,8 +70,8 @@ export default function Header() {
               </Link>
             </div>
             <div className="text-sm text-gray-600">
-              <Link href="/medical-advisory-board" className="hover:text-primary">
-                Medical Advisory Board
+              <Link href="/editorial-policy" className="hover:text-primary">
+                How we work
               </Link>
             </div>
           </div>

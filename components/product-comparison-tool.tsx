@@ -13,8 +13,12 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
-import { ChevronsUpDown, Check, ArrowRightLeft, ShoppingCart, X } from "lucide-react"
+import { ChevronsUpDown, Check, ArrowRightLeft, X } from "lucide-react"
+import Link from "next/link"
 import { cn } from "@/lib/utils"
+import AddToCartButton from "@/components/store/add-to-cart-button"
+import Price from "@/components/store/price"
+import { productImageUrl } from "@/lib/product-image"
 
 type Product = {
   _id: string
@@ -25,7 +29,13 @@ type Product = {
   size?: string
   form?: string
   activeIngredient?: string
-  affiliateLink?: string
+  slug?: string
+  storeEnabled?: boolean
+  priceCad?: number
+  compareAtPriceCad?: number
+  inStock?: boolean
+  externalImageUrl?: string
+  reviewSlug?: string
   OTC?: boolean
   ingredients?: Array<{ _id: string; title: string; slug: string }>
 }
@@ -294,34 +304,10 @@ export default function ProductComparisonTool({ products }: ProductComparisonToo
               <tr className="border-b border-gray-100">
                 <td className="p-3 font-medium text-gray-700 bg-gray-50/50">Buy</td>
                 <td className="p-3 text-center">
-                  {productA.affiliateLink ? (
-                    <a
-                      href={productA.affiliateLink}
-                      target="_blank"
-                      rel="sponsored nofollow noopener"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm"
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                      Check Price
-                    </a>
-                  ) : (
-                    <span className="text-gray-400">-</span>
-                  )}
+                  <BuyCell product={productA} />
                 </td>
                 <td className="p-3 text-center">
-                  {productB.affiliateLink ? (
-                    <a
-                      href={productB.affiliateLink}
-                      target="_blank"
-                      rel="sponsored nofollow noopener"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm"
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                      Check Price
-                    </a>
-                  ) : (
-                    <span className="text-gray-400">-</span>
-                  )}
+                  <BuyCell product={productB} />
                 </td>
               </tr>
             </tbody>
@@ -330,4 +316,37 @@ export default function ProductComparisonTool({ products }: ProductComparisonToo
       )}
     </div>
   )
+}
+
+
+function BuyCell({ product }: { product: Product }) {
+  if (product.storeEnabled && product.priceCad && product.slug) {
+    return (
+      <div className="flex flex-col items-center gap-2">
+        <Price priceCad={product.priceCad} compareAtPriceCad={product.compareAtPriceCad} size="sm" />
+        <AddToCartButton
+          size="sm"
+          product={{
+            _id: product._id,
+            slug: product.slug,
+            name: product.name,
+            priceCad: product.priceCad,
+            inStock: product.inStock,
+            imageUrl: productImageUrl(product, 200, 200),
+          }}
+        />
+        <Link href={`/shop/${product.slug}`} className="text-xs text-primary hover:underline">
+          View product
+        </Link>
+      </div>
+    )
+  }
+  if (product.reviewSlug) {
+    return (
+      <Link href={`/review/${product.reviewSlug}`} className="text-sm text-primary hover:underline">
+        Read review
+      </Link>
+    )
+  }
+  return <span className="text-gray-400">Not sold here</span>
 }

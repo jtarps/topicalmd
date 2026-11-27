@@ -7,6 +7,7 @@ import type { Metadata } from "next"
 import ComparisonTable from "@/components/comparison-table"
 import RelatedContent from "@/components/related-content"
 import ProductCard from "@/components/product-card"
+import Disclosure from "@/components/disclosure"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -61,6 +62,8 @@ export default async function ComparisonPage({ params }: Props) {
           )}
         </header>
 
+        <Disclosure />
+
         <PortableTextRenderer value={comparison.introduction} className="prose max-w-none mb-12" />
 
         {comparison.products && comparison.products.length > 0 && (
@@ -68,19 +71,9 @@ export default async function ComparisonPage({ params }: Props) {
             <h2 className="text-2xl font-bold mb-6">Head-to-Head Comparison</h2>
             <ComparisonTable products={comparison.products} criteria={comparison.criteria} />
             
-            {/* Product Cards with Affiliate Links */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {comparison.products.map((product) => (
-                <ProductCard
-                  key={product._id || product.name}
-                  product={{
-                    _id: product._id || product.name,
-                    name: product.name,
-                    image: product.image,
-                    price: product.price,
-                    affiliateLink: product.affiliateLink,
-                  }}
-                />
+              {comparison.products.map((product: any) => (
+                <ProductCard key={product._id || product.name} product={{ ...product, _id: product._id || product.name }} />
               ))}
             </div>
           </section>

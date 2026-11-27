@@ -26,7 +26,8 @@ def run(brief: ResearchBrief) -> tuple:
 - Content Type: {brief['content_type']}
 - Domain: {brief['domain']}
 - Target Product: {brief.get('target_product') or 'N/A (roundup article)'}
-- SEO Keywords: {', '.join(brief['keywords'])}
+- Primary search query to answer: {brief.get('target_keyword', '')}
+- Supporting SEO Keywords: {', '.join(brief['keywords'])}
 - Products to include: {', '.join(product_names)}
 
 ## Task
@@ -42,7 +43,7 @@ Create a structured outline with:
    - key_points: 3-5 bullet points of what to cover
    - target_word_count: integer
    - sources_to_cite: relevant sources (Mayo Clinic, NIH, ACR, etc.)
-   - affiliate_placement: where to place product CTAs (or null)
+   - cta_placement: where to place a store call-to-action for a product we sell (or null)
 7. total_target_words: sum of section word counts (aim for 1500-2500 words)
 8. featured_snippet_target: a question this article could rank for in a featured snippet
 
@@ -59,7 +60,7 @@ Return JSON with these exact keys."""
             key_points=s.get("key_points", []),
             target_word_count=s.get("target_word_count", 200),
             sources_to_cite=s.get("sources_to_cite", []),
-            affiliate_placement=s.get("affiliate_placement"),
+            cta_placement=s.get("cta_placement") or s.get("affiliate_placement"),
         )
         for s in data.get("sections", [])
     ]

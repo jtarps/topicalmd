@@ -40,3 +40,9 @@ Thumbs.db
 
 # pnpm
 pnpm-lock.yaml
+data/*.bak
+
+# python
+__pycache__/
+*.pyc
+.venv/

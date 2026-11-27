@@ -15,3 +15,7 @@ python-slugify>=8.0.0
 # Data manipulation (optional, for future Google Sheets integration)
 pandas>=2.0.0
 
+
+# LLM providers used by the multi-agent pipeline (see scripts/pipeline/config.py)
+anthropic>=0.40.0
+google-genai>=1.0.0

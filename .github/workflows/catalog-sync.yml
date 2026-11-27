@@ -1,0 +1,76 @@
+name: Supplier Catalog Sync
+
+# Pulls supplier listings (prices, stock, images), applies pricing rules, and upserts
+# sellable products into Sanity. Replaces the old "copy listings into Excel, upload to
+# Shopify" routine. Also commits the refreshed data/ files back to the repo so the
+# catalog history is visible in git.
+
+on:
+  schedule:
+    # Daily at 06:00 UTC — before the store's first Canadian morning visitors
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      push_to_sanity:
+        description: 'Upsert products into Sanity'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pull supplier listings
+        run: python -m scripts.suppliers.pull 2>&1 | tee catalog-pull.log
+
+      - name: Apply pricing rules and sync catalog
+        env:
+          SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
+          SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
+        run: |
+          if [ "${{ inputs.push_to_sanity }}" = "false" ]; then
+            python -m scripts.suppliers.sync_catalog 2>&1 | tee catalog-sync.log
+          else
+            python -m scripts.suppliers.sync_catalog --push 2>&1 | tee catalog-sync.log
+          fi
+
+      - name: Commit refreshed catalog data
+        run: |
+          git config user.name "topicalmd-bot"
+          git config user.email "bot@topicalmd.com"
+          git add data/products.json data/suppliers/*.json
+          if git diff --cached --quiet; then
+            echo "No catalog changes."
+          else
+            git commit -m "chore(catalog): daily supplier sync"
+            git push
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-sync-${{ github.run_number }}
+          path: |
+            catalog-pull.log
+            catalog-sync.log
+          retention-days: 30

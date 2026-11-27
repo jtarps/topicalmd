@@ -50,7 +50,7 @@ def run_pipeline(
     log.info("STAGE 1 — Research Agent (%s)", RESEARCH_MODEL)
     log.info("=" * 60)
 
-    briefs, research_tokens = research_agent.run(domain_filter=domain, dry_run=dry_run)
+    briefs, research_tokens = research_agent.run(domain_filter=domain, dry_run=dry_run, max_briefs=max_articles)
     tracker.add_llm_usage(research_tokens // 2, research_tokens // 2)
 
     if not briefs:
