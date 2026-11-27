@@ -1,6 +1,7 @@
 """Data contract for the Research Agent output."""
 
 from typing import TypedDict, List, Optional
+from typing_extensions import NotRequired
 
 
 class ResearchBrief(TypedDict):
@@ -12,3 +13,4 @@ class ResearchBrief(TypedDict):
     keywords: List[str]           # supporting SEO keywords
     gap_reason: str               # why this content is needed
     relevant_products: List[dict] # subset of the catalog for the writer (includes store info)
+    refresh_slug: NotRequired[Optional[str]]  # when set, regenerate the existing article at this slug in place

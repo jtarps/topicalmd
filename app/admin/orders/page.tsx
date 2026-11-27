@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { getSupabaseAdmin, isSupabaseConfigured, type OrderItemRow, type OrderRow } from "@/lib/supabase-admin"
 import { formatCad } from "@/lib/store-config"
-import { markOrderedWithSupplier, markShipped, saveNotes, setStatus } from "./actions"
+import { emailSupplierPO, markOrderedWithSupplier, markShipped, saveNotes, setStatus } from "./actions"
+import { suppliersNeedingPO } from "@/lib/supplier-po"
 
 export const metadata: Metadata = { title: "Orders · Admin", robots: { index: false, follow: false } }
 export const dynamic = "force-dynamic"
@@ -140,6 +141,26 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                   ))}
                 </tbody>
               </table>
+
+              {o.status === "paid" && suppliersNeedingPO(its).length > 0 && (
+                <div className="mt-4 rounded border p-3 bg-emerald-50/50 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm">
+                    {o.supplier_po_sent_at ? (
+                      <>
+                        Purchase order emailed to <strong>{o.supplier_po_to}</strong> on {new Date(o.supplier_po_sent_at).toLocaleString("en-CA")}. Waiting for their order number.
+                      </>
+                    ) : (
+                      <>Purchase order not sent yet.</>
+                    )}
+                  </p>
+                  <form action={emailSupplierPO}>
+                    <input type="hidden" name="orderId" value={o.id} />
+                    <button className="rounded bg-emerald-600 text-white px-3 py-1.5 text-sm">
+                      {o.supplier_po_sent_at ? "Re-send PO email" : `Email PO to ${suppliersNeedingPO(its).join(", ")}`}
+                    </button>
+                  </form>
+                </div>
+              )}
 
               <div className="grid md:grid-cols-3 gap-4 mt-5">
                 {o.status === "paid" && (

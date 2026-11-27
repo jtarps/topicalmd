@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { getSupabaseAdmin, type OrderItemRow, type OrderRow } from "@/lib/supabase-admin"
 import { sendShippingNotification } from "@/lib/email"
+import { sendSupplierPO, suppliersNeedingPO } from "@/lib/supplier-po"
 
 async function loadOrder(orderId: string): Promise<{ order: OrderRow; items: OrderItemRow[] }> {
   const supabase = getSupabaseAdmin()
@@ -63,5 +64,27 @@ export async function saveNotes(formData: FormData) {
   if (!orderId) return
   const supabase = getSupabaseAdmin()
   await supabase.from("orders").update({ notes }).eq("id", orderId)
+  revalidatePath("/admin/orders")
+}
+
+export async function emailSupplierPO(formData: FormData) {
+  const orderId = String(formData.get("orderId") || "")
+  const supplier = String(formData.get("supplier") || "")
+  if (!orderId) return
+  const supabase = getSupabaseAdmin()
+  const { order, items } = await loadOrder(orderId)
+  const targets = supplier ? [supplier] : suppliersNeedingPO(items)
+  for (const key of targets) {
+    try {
+      const sent = await sendSupplierPO(order, items, key)
+      await supabase
+        .from("orders")
+        .update({ supplier_po_sent_at: new Date().toISOString(), supplier_po_to: sent.to, supplier_po_message_id: sent.id || null })
+        .eq("id", orderId)
+    } catch (err) {
+      console.error("PO email failed:", err)
+      await supabase.from("orders").update({ notes: `${order.notes ? order.notes + "\n" : ""}PO email to ${key} failed: ${(err as Error).message}` }).eq("id", orderId)
+    }
+  }
   revalidatePath("/admin/orders")
 }

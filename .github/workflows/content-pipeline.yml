@@ -27,6 +27,9 @@ on:
         default: false
         type: boolean
 
+permissions:
+  contents: write
+
 jobs:
   generate-content:
     runs-on: ubuntu-latest
@@ -62,6 +65,20 @@ jobs:
             ARGS="$ARGS --dry-run"
           fi
           python -m scripts.pipeline.runner $ARGS --verbose 2>&1 | tee pipeline-output.log
+
+      - name: Commit replenished keyword backlog
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "topicalmd-bot"
+          git config user.email "bot@topicalmd.com"
+          git add data/keywords.json
+          if git diff --cached --quiet; then
+            echo "Backlog unchanged."
+          else
+            git commit -m "chore(content): replenish keyword backlog"
+            git pull --rebase origin ${{ github.ref_name }} || true
+            git push
+          fi
 
       - name: Upload run logs
         if: always()

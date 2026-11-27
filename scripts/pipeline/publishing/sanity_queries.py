@@ -46,6 +46,13 @@ COVERED_TARGET_KEYWORDS = """
 *[_type in ["review", "useCase", "comparison", "faq"] && defined(targetKeyword)].targetKeyword
 """
 
+# Oldest published articles, for the refresh fallback
+OLDEST_ARTICLES = """
+*[_type in ["review", "useCase", "comparison", "faq"] && !(_id in path("drafts.**"))] | order(publishedAt asc) [0...$limit] {
+  _id, _type, title, publishedAt, targetKeyword, "slug": slug.current, "productName": product->name
+}
+"""
+
 # All products with their basic info (for research agent)
 ALL_PRODUCTS = """
 *[_type == "product"]{

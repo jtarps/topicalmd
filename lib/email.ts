@@ -49,6 +49,17 @@ function totals(order: OrderRow): string {
   </table>`
 }
 
+function poStatusHtml(poResults: Array<{ supplier: string; to?: string; error?: string }>): string {
+  if (!poResults.length) return ""
+  return poResults
+    .map((r) =>
+      r.to
+        ? `<p style="background:#ecfdf5;border-left:4px solid #10b981;padding:8px 12px">Purchase order emailed to <strong>${escapeHtml(r.to)}</strong> (${escapeHtml(r.supplier)}).</p>`
+        : `<p style="background:#fef2f2;border-left:4px solid #ef4444;padding:8px 12px">Purchase order to ${escapeHtml(r.supplier)} FAILED: ${escapeHtml(r.error || "unknown error")}. Please order manually.</p>`,
+    )
+    .join("")
+}
+
 function wrap(title: string, body: string): string {
   return `<div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;color:#222">
     <h2 style="color:#1d4ed8">${escapeHtml(title)}</h2>
@@ -79,7 +90,11 @@ export async function sendOrderConfirmation(order: OrderRow, items: OrderItemRow
   })
 }
 
-export async function sendFulfillmentAlert(order: OrderRow, items: OrderItemRow[]): Promise<void> {
+export async function sendFulfillmentAlert(
+  order: OrderRow,
+  items: OrderItemRow[],
+  poResults: Array<{ supplier: string; to?: string; error?: string }> = [],
+): Promise<void> {
   const resend = getResend()
   if (!resend || !FULFILLMENT_TO) {
     console.warn("RESEND_API_KEY or FULFILLMENT_EMAIL not set; skipping fulfillment alert")
@@ -89,7 +104,12 @@ export async function sendFulfillmentAlert(order: OrderRow, items: OrderItemRow[
   const margin = order.subtotal_cents - cost
   const html = wrap(
     `New order #${order.order_number} to place with supplier`,
-    `<p><strong>Action:</strong> place this order with the supplier(s) below, shipping directly to the customer, then mark it as ordered in the <a href="${STORE.siteUrl}/admin/orders">admin queue</a>.</p>
+    `${poStatusHtml(poResults)}
+     <p><strong>Action:</strong> ${
+       poResults.some((r) => r.to)
+         ? `the purchase order has been emailed to the supplier. When they reply with an order number, enter it under <strong>Mark ordered</strong> in the <a href="${STORE.siteUrl}/admin/orders">admin queue</a>.`
+         : `place this order with the supplier(s) below (or click <strong>Email PO</strong> in the <a href="${STORE.siteUrl}/admin/orders">admin queue</a>), shipping directly to the customer, then mark it as ordered.`
+     }</p>
      ${itemsTable(items, true)}
      ${totals(order)}
      <p style="font-size:13px;color:#555">Estimated supplier cost: ${formatCad(cost / 100)} · Estimated gross margin: ${formatCad(margin / 100)}</p>

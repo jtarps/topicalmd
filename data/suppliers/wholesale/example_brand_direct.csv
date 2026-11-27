@@ -1,0 +1,2 @@
+supplier_key,product_name,brand,size,sku,gtin,wholesale_cost_cad,msrp_cad,in_stock,url,image_url,weight_g
+example_brand,Example Arnica Pain Relief Gel,Example Brand,120 ml,EX-ARN-120,,9.50,21.99,yes,https://example.com/wholesale,https://example.com/images/arnica-120.jpg,150

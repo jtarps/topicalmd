@@ -46,6 +46,9 @@ export type OrderRow = {
   tracking_number: string | null
   shipped_at: string | null
   notes: string | null
+  supplier_po_sent_at?: string | null
+  supplier_po_to?: string | null
+  supplier_po_message_id?: string | null
 }
 
 export type OrderItemRow = {

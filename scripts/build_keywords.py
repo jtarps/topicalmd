@@ -161,6 +161,26 @@ SEED = [
     ("can diabetics use biofreeze on feet", "faq", "muscle_pain", ["Biofreeze"], 2),
 ]
 
+# ── Beyond physio: OTC skin & ointment topicals (priority 3 until we stock them) ──
+SEED += [
+    ("polysporin vs neosporin canada", "comparison", "product_review", [], 3),
+    ("hydrocortisone cream vs calamine for itch", "comparison", "product_review", [], 3),
+    ("best over the counter eczema cream canada", "best-for", "product_review", [], 3),
+    ("best antifungal cream for athletes foot canada", "best-for", "product_review", [], 3),
+    ("best ointment for minor burns", "best-for", "product_review", [], 3),
+    ("best cream for dry cracked heels", "best-for", "product_review", [], 3),
+    ("best cold sore cream over the counter canada", "best-for", "product_review", [], 3),
+    ("best hemorrhoid cream canada", "best-for", "product_review", [], 3),
+    ("best diaper rash cream for sensitive skin", "best-for", "product_review", [], 3),
+    ("can you use polysporin on a burn", "faq", "product_review", [], 3),
+    ("how long can you use hydrocortisone cream", "faq", "product_review", [], 3),
+    ("can you use voltaren and hydrocortisone together", "faq", "joint_pain", ["Voltaren"], 3),
+    ("zinc oxide vs petroleum jelly for skin protection", "comparison", "product_review", [], 3),
+    ("clotrimazole vs terbinafine cream which works faster", "comparison", "product_review", [], 3),
+    ("what is the difference between a cream, an ointment and a gel", "faq", "product_review", [], 2),
+    ("is it safe to use two topical creams at the same time", "faq", "product_review", [], 2),
+]
+
 # Templated expansion: common questions × key brands
 TEMPLATES = [
     ("how to use {b}", "faq", 2),
@@ -170,7 +190,8 @@ TEMPLATES = [
     ("is {b} good for knee pain", "faq", 2),
     ("{b} price in canada and where to buy", "faq", 2),
 ]
-TEMPLATE_BRANDS = ["Biofreeze", "Voltaren", "Rub A535", "Cryoderm", "Medistik", "Motion Medicine", "Lakota", "Myoflex", "Tiger Balm"]
+TEMPLATE_BRANDS = ["Biofreeze", "Voltaren", "Rub A535", "Cryoderm", "Medistik", "Motion Medicine", "Lakota", "Myoflex", "Tiger Balm", "Fisiocrem", "Zax's"]
+BRANDS.update({"Fisiocrem": "muscle_pain", "Zax's": "muscle_pain", "Epsomgel": "muscle_pain", "MuscleCare": "muscle_pain"})
 
 
 def main() -> None:

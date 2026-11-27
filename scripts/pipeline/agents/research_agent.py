@@ -11,6 +11,7 @@ import logging
 import re
 from typing import List, Optional
 
+from scripts.pipeline.agents import keyword_agent
 from scripts.pipeline.agents.base_agent import call_llm, load_prompt
 from scripts.pipeline.config import KEYWORDS_PATH, PRODUCTS_PATH, RESEARCH_MODEL
 from scripts.pipeline.models import ResearchBrief
@@ -22,9 +23,13 @@ from scripts.pipeline.publishing.sanity_queries import (
     EXISTING_FAQ_SLUGS,
     EXISTING_REVIEW_SLUGS,
     EXISTING_USECASE_SLUGS,
+    OLDEST_ARTICLES,
     PRODUCTS_WITHOUT_REVIEWS,
     STORE_PRODUCTS,
 )
+
+REFRESH_AFTER_DAYS = 180
+_TYPE_TO_CONTENT = {"review": "review", "useCase": "best-for", "comparison": "comparison", "faq": "faq"}
 
 log = logging.getLogger(__name__)
 
@@ -118,6 +123,44 @@ def _product_summary(products: list) -> list:
     return out
 
 
+def _refresh_briefs(state: dict, product_lookup: dict, n: int) -> List[ResearchBrief]:
+    """Build briefs that regenerate the oldest published articles in place."""
+    from datetime import datetime, timedelta, timezone
+
+    try:
+        docs = sanity_client.query(OLDEST_ARTICLES, {"limit": n}) or []
+    except Exception as e:  # noqa: BLE001
+        log.warning("Could not query oldest articles: %s", e)
+        return []
+    cutoff = datetime.now(timezone.utc) - timedelta(days=REFRESH_AFTER_DAYS)
+    briefs: List[ResearchBrief] = []
+    for d in docs:
+        published = d.get("publishedAt")
+        try:
+            if published and datetime.fromisoformat(published.replace("Z", "+00:00")) > cutoff:
+                continue
+        except ValueError:
+            pass
+        content_type = _TYPE_TO_CONTENT.get(d.get("_type"), "faq")
+        related = [p for name, p in product_lookup.items() if name.lower() in (d.get("title") or "").lower()][:6]
+        if not related and d.get("productName") and d["productName"] in product_lookup:
+            related = [product_lookup[d["productName"]]]
+        briefs.append(
+            ResearchBrief(
+                topic=d.get("title") or d.get("targetKeyword") or "Updated guide",
+                content_type=content_type,
+                domain="product_review" if content_type in ("review", "comparison") else "joint_pain",
+                target_product=d.get("productName"),
+                target_keyword=(d.get("targetKeyword") or d.get("title") or "").lower(),
+                keywords=[d.get("targetKeyword") or d.get("title") or ""],
+                gap_reason=f"Refresh: last updated {published or 'unknown'}",
+                relevant_products=related,
+                refresh_slug=d.get("slug"),
+            )
+        )
+    return briefs
+
+
 def run(
     domain_filter: str = "all",
     dry_run: bool = False,
@@ -135,9 +178,25 @@ def run(
     for p in products:
         brand_lookup.setdefault((p.get("brand") or "").lower(), []).append(p)
 
+    # Keep the backlog topped up so the pipeline never idles
+    uncovered = _pick_keywords(keywords, state, "all", 10_000)
+    try:
+        added = keyword_agent.replenish(products, state["covered_keywords"], len(uncovered), dry_run=dry_run)
+        if added:
+            keywords = _load_keywords()
+    except Exception as e:  # noqa: BLE001
+        log.warning("Keyword replenishment failed: %s", e)
+
     picked = _pick_keywords(keywords, state, domain_filter, max_briefs)
     mode = "keywords" if picked else "gaps"
-    log.info("Research mode: %s (%d backlog keywords, %d already covered)", mode, len(keywords), len(state["covered_keywords"]))
+    log.info("Research mode: %s (%d backlog keywords, %d uncovered, %d already covered)", mode, len(keywords), len(uncovered), len(state["covered_keywords"]))
+
+    # Last resort: refresh the oldest articles so the site never goes stale
+    if not picked and not state["products_without_reviews"] and not dry_run:
+        refresh = _refresh_briefs(state, product_lookup, max_briefs)
+        if refresh:
+            log.info("Research mode: refresh — updating %d oldest articles", len(refresh))
+            return refresh, 0
 
     if picked:
         task = f"""## Target keywords (one article each, in this order)

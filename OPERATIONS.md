@@ -47,14 +47,25 @@ Environment Variables (see `.env.example` for the full list).
 | Stripe webhook | on each sale | Records the order and items in Supabase, emails the customer a confirmation, emails you a fulfilment alert with supplier links and estimated margin. |
 | Vercel | on each push | Rebuilds the site. Shop and homepage revalidate every 10 minutes. |
 
-## What you do (≈ 10 minutes per order, 30 minutes per week)
+## What you do (≈ 3 minutes per order, 30 minutes per week)
 
-**Per order** (email arrives: "[Fulfil] Order #123")
-1. Open the supplier link in the email, log in with the provider account, buy the item(s),
-   shipping to the customer's address shown in the email.
-2. In `/admin/orders` click **Mark ordered** (paste the supplier order number).
-3. When the supplier sends tracking, click **Mark shipped** with carrier + tracking. The
-   customer gets a shipping email automatically.
+**Per order.** This mirrors how you ordered from Dylon at Vitality Depot by hand:
+customer shipping block, item list with links, "bill the card on file, ship blind, reply with
+the order number". Now it is automatic.
+
+1. The moment an order is paid, a purchase-order email goes from `ORDER_FROM_EMAIL` to the
+   supplier contact in `data/suppliers/contacts.json` (Dylon for Vitality Depot), CC'd to you,
+   with Reply-To set to your inbox. You also get the "[Fulfil] Order #123" alert confirming it
+   was sent. (Set `SUPPLIER_PO_AUTOSEND=false` if you would rather click **Email PO** in
+   `/admin/orders` for each order.)
+2. Dylon replies with the order number, or with a backorder question. Paste the number into
+   **Mark ordered** in `/admin/orders`. If something is backordered, reply to him as before;
+   the admin notes field is there for that.
+3. When tracking arrives, click **Mark shipped** with carrier + tracking. The customer gets
+   a shipping email automatically.
+
+Suppliers without an email contact (OrthoCanada today) still show their product link in the
+alert so you can order on their site; add a `contacts.json` entry the day they give you a rep.
 
 **Weekly**
 - Skim new articles in Sanity Studio (`/studio`) → fix anything wrong, publish held drafts.
@@ -96,13 +107,60 @@ Environment Variables (see `.env.example` for the full list).
 Pharmacy wholesalers (McKesson Canada, Kohl & Frisch) require a pharmacy licence and are not
 realistic. Well.ca and Amazon.ca are price benchmarks, not suppliers.
 
-## Content backlog
+## Content backlog (never runs dry)
 
-`data/keywords.json` holds ~170 commercial long-tail queries (comparisons, "best for",
-"can I use X with Y", single-product reviews). Edit `scripts/build_keywords.py` to add more and
-re-run it. Coverage is tracked by the `targetKeyword` field in Sanity, so nothing is written
-twice. When the backlog is exhausted the research agent falls back to gap analysis (store
-products without a review first).
+`data/keywords.json` starts with ~200 commercial long-tail queries (comparisons, "best for",
+"can I use X with Y", single-product reviews, plus a low-priority set for skin/ointment
+topicals). Coverage is tracked by the `targetKeyword` field in Sanity, so nothing is written
+twice. Three safeguards keep the pipeline busy indefinitely:
+
+1. **Replenishment.** Whenever fewer than 30 uncovered keywords remain, the keyword agent
+   generates 40 new ones from the live catalog (so newly imported store products get
+   reviews and comparisons automatically), de-duplicated against everything written so far,
+   and the workflow commits the updated backlog back to the repo.
+2. **Gap fallback.** If the backlog is somehow empty, the research agent reviews store
+   products that have no review yet.
+3. **Refresh fallback.** If there are no gaps either, it regenerates the oldest articles
+   (older than 180 days) in place under the same URL, so content stays current and
+   "last updated" dates keep moving.
+
+To steer it, edit the lists in `scripts/build_keywords.py` and re-run it, or add rows to the
+JSON directly.
+
+## Expanding beyond physio topicals: where the margin is
+
+The niche is "topicals and ointments", not just physio. The catch is that pharmacy brands
+(Voltaren, Polysporin, hydrocortisone, antifungals) reach retailers through pharmacy
+wholesalers (McKesson Canada, Kohl & Frisch) that require a pharmacy licence, and their
+shelf prices at Shoppers, Walmart and Amazon.ca leave almost no room. Four routes work,
+roughly in order of effort:
+
+1. **Clinic/professional lines (built).** Biofreeze Professional, Cryoderm, Medistik,
+   Motion Medicine, Fisiocrem, Zax's. Not sold in pharmacies, 25–40% provider discount,
+   little online price competition. This is the core.
+2. **Brand-direct wholesale.** Canadian and indie brands sell direct to retailers at
+   roughly 50% of MSRP with low minimums (often $150–300 opening orders): Lakota, Zax's,
+   Fisiocrem, Motion Medicine, Medistik, Arnicare (Boiron Canada), Tiger Balm (via its
+   Canadian distributor), plus skin-side brands such as Dermatologist-grade eczema balms,
+   natural antifungal and wound-care lines. Email the brand's "wholesale" or "become a
+   retailer" address, mention the site and the clinic supply history, ask for the price
+   list and MOQ. Import the sheet with `scripts/suppliers/import_wholesale.py`.
+3. **Faire (faire.com) and similar wholesale marketplaces.** Thousands of indie body-care
+   and natural topical brands at ~50% margin, net-60 terms, free returns on first orders,
+   Canadian brands available. Good for arnica, magnesium, CBD-free herbal balms, lip and
+   skin repair. Register as a retailer with the site; export orders to the CSV importer.
+4. **Private label (later, once a product line proves itself).** Canadian contract
+   manufacturers will put a TopicalMD label on a menthol/camphor gel or arnica cream for
+   roughly 60–70% gross margin at 500–1,000 unit minimums. The manufacturer holds the NPN
+   or DIN; you need a product licence holder arrangement. Only worth it once a comparable
+   branded product is selling steadily.
+
+Two regulatory points before adding pharmacy-type products. First, check the NAPRA
+schedule for each product: Schedule II and III items may only be sold by pharmacies, while
+unscheduled OTC products (most menthol rubs, Voltaren Emulgel 1.16%, Polysporin) can be
+sold by any retailer. Second, natural health products carry an NPN and drugs a DIN; both
+can be retailed, but claims on our pages must match the licensed label. The editorial
+pipeline already enforces that.
 
 ## Trust and compliance decisions already made
 

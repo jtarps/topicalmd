@@ -91,7 +91,7 @@ def load_products() -> dict:
 def load_listings() -> List[dict]:
     out: List[dict] = []
     for f in sorted(SUPPLIERS_DIR.glob("*.json")):
-        if f.name == "pricing_rules.json":
+        if f.name in ("pricing_rules.json", "contacts.json") or f.name.startswith("example"):
             continue
         data = json.load(open(f))
         out.extend(data.get("listings", []))
@@ -206,7 +206,7 @@ def sync(push: bool = False, report_only: bool = False, assume_discount: Optiona
             products.append(match)
             created += 1
         idx = products.index(match)
-        known_cost = None
+        known_cost = l.get("cost_cad") or None
         for alt in match.get("supplier_offers", []):
             if alt.get("supplier") == l["supplier"] and alt.get("manual_cost_cad"):
                 known_cost = alt["manual_cost_cad"]

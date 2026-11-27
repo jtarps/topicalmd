@@ -1,0 +1,17 @@
+{
+  "_comment": "Who receives purchase-order emails for each supplier. Suppliers without an entry are ordered through their website. PO emails are sent from ORDER_FROM_EMAIL with Reply-To set to PO_REPLY_TO (or FULFILLMENT_EMAIL), so the supplier's reply with the order number lands in your inbox.",
+  "vitality_depot": {
+    "contact_name": "Dylon",
+    "to": "dylonp@vitalitydepot.ca",
+    "account_name": "TopicalMD (formerly Therapy Goods)",
+    "subject_prefix": "New Order from Jaydee (TopicalMD)",
+    "instructions": [
+      "Please bill the card on file for our account and email the invoice to me rather than including it in the box.",
+      "Please ship blind: no invoice, packing slip or billing reference inside the parcel, and the customer's name and address only on the label.",
+      "If anything is on backorder, please let me know before placing it and suggest the closest in-stock alternative.",
+      "Reply with the order number and, once it ships, the tracking number."
+    ],
+    "free_shipping_threshold_cad": 99
+  },
+  "orthocanada": null
+}

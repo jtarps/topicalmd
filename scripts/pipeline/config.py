@@ -46,7 +46,7 @@ KEYWORDS_PATH = DATA_DIR / "keywords.json"
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 
 # ── Pipeline metadata ──────────────────────────────────────────────────────
-PIPELINE_VERSION = "2.0.0"
+PIPELINE_VERSION = "2.1.0"
 
 # ── Active domains (add new domain module names here) ──────────────────────
 ACTIVE_DOMAINS = ["joint_pain", "muscle_pain", "product_review"]

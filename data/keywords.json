@@ -1,6 +1,6 @@
 {
   "_comment": "Demand backlog for the content pipeline. The research agent takes the highest-priority keywords not yet covered (tracked via targetKeyword on Sanity documents). Regenerate with scripts/build_keywords.py or edit by hand.",
-  "count": 170,
+  "count": 198,
   "keywords": [
     {
       "keyword": "best anti inflammatory cream over the counter canada",
@@ -850,6 +850,26 @@
       "region": "CA"
     },
     {
+      "keyword": "fisiocrem price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Fisiocrem"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "fisiocrem side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Fisiocrem"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
       "keyword": "how does capsaicin cream work and how long until it helps",
       "content_type": "faq",
       "domain": "joint_pain",
@@ -895,6 +915,16 @@
       "domain": "muscle_pain",
       "products": [
         "Cryoderm"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "how to use fisiocrem",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Fisiocrem"
       ],
       "priority": 2,
       "region": "CA"
@@ -970,6 +1000,16 @@
       "region": "CA"
     },
     {
+      "keyword": "how to use zax's",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Zax's"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
       "keyword": "is biofreeze good for back pain",
       "content_type": "faq",
       "domain": "muscle_pain",
@@ -1006,6 +1046,34 @@
       "products": [
         "Cryoderm"
       ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is fisiocrem good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Fisiocrem"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is fisiocrem good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Fisiocrem"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is it safe to use two topical creams at the same time",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [],
       "priority": 2,
       "region": "CA"
     },
@@ -1175,6 +1243,26 @@
       "domain": "joint_pain",
       "products": [
         "Voltaren"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is zax's good for back pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Zax's"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "is zax's good for knee pain",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Zax's"
       ],
       "priority": 2,
       "region": "CA"
@@ -1385,6 +1473,14 @@
       "region": "CA"
     },
     {
+      "keyword": "what is the difference between a cream, an ointment and a gel",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
       "keyword": "what percentage diclofenac is voltaren extra strength",
       "content_type": "faq",
       "domain": "joint_pain",
@@ -1430,6 +1526,26 @@
       "domain": "muscle_pain",
       "products": [
         "Biofreeze"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "zax's price in canada and where to buy",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Zax's"
+      ],
+      "priority": 2,
+      "region": "CA"
+    },
+    {
+      "keyword": "zax's side effects",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Zax's"
       ],
       "priority": 2,
       "region": "CA"
@@ -1535,6 +1651,22 @@
       "region": "CA"
     },
     {
+      "keyword": "best antifungal cream for athletes foot canada",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cold sore cream over the counter canada",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
       "keyword": "best cream for carpal tunnel pain",
       "content_type": "best-for",
       "domain": "joint_pain",
@@ -1543,6 +1675,14 @@
         "Biofreeze",
         "Penetrex"
       ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best cream for dry cracked heels",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
       "priority": 3,
       "region": "CA"
     },
@@ -1587,6 +1727,70 @@
         "Biofreeze",
         "Rub A535"
       ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best diaper rash cream for sensitive skin",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best hemorrhoid cream canada",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best ointment for minor burns",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "best over the counter eczema cream canada",
+      "content_type": "best-for",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "clotrimazole vs terbinafine cream which works faster",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "hydrocortisone cream vs calamine for itch",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "polysporin vs neosporin canada",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "zinc oxide vs petroleum jelly for skin protection",
+      "content_type": "comparison",
+      "domain": "product_review",
+      "products": [],
       "priority": 3,
       "region": "CA"
     },
@@ -1642,6 +1846,24 @@
       "region": "CA"
     },
     {
+      "keyword": "can you use polysporin on a burn",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "can you use voltaren and hydrocortisone together",
+      "content_type": "faq",
+      "domain": "joint_pain",
+      "products": [
+        "Voltaren"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
       "keyword": "cryoderm ingredients explained",
       "content_type": "faq",
       "domain": "muscle_pain",
@@ -1658,6 +1880,24 @@
       "products": [
         "Biofreeze"
       ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "fisiocrem ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Fisiocrem"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "how long can you use hydrocortisone cream",
+      "content_type": "faq",
+      "domain": "product_review",
+      "products": [],
       "priority": 3,
       "region": "CA"
     },
@@ -1737,6 +1977,16 @@
       "domain": "joint_pain",
       "products": [
         "Voltaren"
+      ],
+      "priority": 3,
+      "region": "CA"
+    },
+    {
+      "keyword": "zax's ingredients explained",
+      "content_type": "faq",
+      "domain": "muscle_pain",
+      "products": [
+        "Zax's"
       ],
       "priority": 3,
       "region": "CA"

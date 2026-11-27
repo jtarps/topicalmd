@@ -67,7 +67,7 @@ Return JSON with these exact keys."""
 
     outline = ArticleOutline(
         title=data.get("title", brief["topic"]),
-        slug=data.get("slug", slugify(brief["topic"])),
+        slug=brief.get("refresh_slug") or data.get("slug", slugify(brief["topic"])),
         meta_title=data.get("meta_title", data.get("title", brief["topic"]))[:60],
         meta_description=data.get("meta_description", "")[:160],
         content_type=brief["content_type"],

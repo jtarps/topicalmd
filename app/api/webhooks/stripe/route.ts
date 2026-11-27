@@ -3,6 +3,7 @@ import type Stripe from "stripe"
 import { getStripe } from "@/lib/stripe"
 import { getSupabaseAdmin, isSupabaseConfigured, type OrderItemRow, type OrderRow } from "@/lib/supabase-admin"
 import { sendFulfillmentAlert, sendOrderConfirmation } from "@/lib/email"
+import { sendSupplierPO, suppliersNeedingPO } from "@/lib/supplier-po"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -110,7 +111,30 @@ export async function POST(req: Request) {
   if (itemsErr) console.error("Failed to insert order items:", itemsErr)
 
   const fullItems = (insertedItems || []) as OrderItemRow[]
-  await Promise.allSettled([sendOrderConfirmation(inserted as OrderRow, fullItems), sendFulfillmentAlert(inserted as OrderRow, fullItems)])
+  let orderRow = inserted as OrderRow
 
-  return NextResponse.json({ received: true, orderId: inserted.id })
+  // Optionally email the purchase order straight to the supplier contact (e.g. Dylon at Vitality Depot)
+  const poResults: Array<{ supplier: string; to?: string; error?: string }> = []
+  if (process.env.SUPPLIER_PO_AUTOSEND === "true") {
+    for (const supplier of suppliersNeedingPO(fullItems)) {
+      try {
+        const sent = await sendSupplierPO(orderRow, fullItems, supplier)
+        poResults.push({ supplier, to: sent.to })
+        const { data: updated } = await supabase
+          .from("orders")
+          .update({ supplier_po_sent_at: new Date().toISOString(), supplier_po_to: sent.to, supplier_po_message_id: sent.id || null })
+          .eq("id", orderRow.id)
+          .select("*")
+          .single()
+        if (updated) orderRow = updated as OrderRow
+      } catch (err: any) {
+        console.error("Supplier PO email failed for %s: %s", supplier, err?.message || err)
+        poResults.push({ supplier, error: err?.message || String(err) })
+      }
+    }
+  }
+
+  await Promise.allSettled([sendOrderConfirmation(orderRow, fullItems), sendFulfillmentAlert(orderRow, fullItems, poResults)])
+
+  return NextResponse.json({ received: true, orderId: inserted.id, supplierPO: poResults })
 }
