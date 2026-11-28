@@ -20,14 +20,14 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:01Z"
+      "fetched_at": "2026-11-28T14:50:42Z"
     },
     {
       "supplier": "vitality_depot",
       "supplier_product_id": "3745",
       "supplier_sku": "RRF-105",
       "name": "Towel Free 5 x 11 Hot & Cold Pack by Rapid Aid",
-      "brand": null,
+      "brand": "Rapid Aid",
       "url": "https://vitalitydepot.ca/hot-cold-packs/towel-free-5-x-11-hot-cold-pack-by-rapid-aid/",
       "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3745/images/8644/RRF-105-with-box__34396.1783086384.450.800.jpg?c=2",
       "retail_cad": 16.95,
@@ -39,7 +39,7 @@
       "categories": [
         "hot-cold-packs"
       ],
-      "fetched_at": "2026-11-27T13:09:02Z"
+      "fetched_at": "2026-11-28T14:50:43Z"
     },
     {
       "supplier": "vitality_depot",
@@ -58,7 +58,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:04Z"
+      "fetched_at": "2026-11-28T14:50:45Z"
     },
     {
       "supplier": "vitality_depot",
@@ -77,7 +77,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:10Z"
+      "fetched_at": "2026-11-28T14:50:51Z"
     },
     {
       "supplier": "vitality_depot",
@@ -96,7 +96,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:11Z"
+      "fetched_at": "2026-11-28T14:50:52Z"
     },
     {
       "supplier": "vitality_depot",
@@ -115,7 +115,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:12Z"
+      "fetched_at": "2026-11-28T14:50:53Z"
     },
     {
       "supplier": "vitality_depot",
@@ -134,7 +134,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:16Z"
+      "fetched_at": "2026-11-28T14:50:57Z"
     },
     {
       "supplier": "vitality_depot",
@@ -153,14 +153,14 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:17Z"
+      "fetched_at": "2026-11-28T14:50:58Z"
     },
     {
       "supplier": "vitality_depot",
       "supplier_product_id": "3746",
       "supplier_sku": "RRF-128",
       "name": "Towel Free 8 x 12 Hot & Cold Pack by Rapid Aid",
-      "brand": null,
+      "brand": "Rapid Aid",
       "url": "https://vitalitydepot.ca/hot-cold-packs/towel-free-8-x-12-hot-cold-pack-by-rapid-aid/",
       "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3746/images/8643/FFR-128-with-box__79746.1783086288.450.800.jpg?c=2",
       "retail_cad": 20.95,
@@ -172,7 +172,7 @@
       "categories": [
         "hot-cold-packs"
       ],
-      "fetched_at": "2026-11-27T13:09:22Z"
+      "fetched_at": "2026-11-28T14:51:03Z"
     },
     {
       "supplier": "vitality_depot",
@@ -191,7 +191,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:25Z"
+      "fetched_at": "2026-11-28T14:51:05Z"
     },
     {
       "supplier": "vitality_depot",
@@ -210,7 +210,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:29Z"
+      "fetched_at": "2026-11-28T14:51:08Z"
     },
     {
       "supplier": "vitality_depot",
@@ -229,7 +229,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:30Z"
+      "fetched_at": "2026-11-28T14:51:10Z"
     },
     {
       "supplier": "vitality_depot",
@@ -248,7 +248,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:31Z"
+      "fetched_at": "2026-11-28T14:51:11Z"
     },
     {
       "supplier": "vitality_depot",
@@ -267,14 +267,14 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:32Z"
+      "fetched_at": "2026-11-28T14:51:13Z"
     },
     {
       "supplier": "vitality_depot",
       "supplier_product_id": "2518",
       "supplier_sku": "fis-250g",
       "name": "Fisiocrem SOLUGEL Tube 250 gram",
-      "brand": null,
+      "brand": "Fisiocrem",
       "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-solugel-tube-250-gram/",
       "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2518/images/7551/fis-250g-fisiocrem-tube-250g__18744.1740462261.450.800.jpg?c=2",
       "retail_cad": 35.95,
@@ -286,7 +286,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:36Z"
+      "fetched_at": "2026-11-28T14:51:16Z"
     },
     {
       "supplier": "vitality_depot",
@@ -305,14 +305,14 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:38Z"
+      "fetched_at": "2026-11-28T14:51:19Z"
     },
     {
       "supplier": "vitality_depot",
       "supplier_product_id": "3457",
       "supplier_sku": "FIS-700G",
       "name": "Fisiocrem 700 g Pump",
-      "brand": null,
+      "brand": "Fisiocrem",
       "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-700-g-pump/",
       "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3457/images/8091/Fisiocrem_Pump_700g--Main__11392.1740462263.450.800.jpg?c=2",
       "retail_cad": 89.95,
@@ -324,7 +324,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:39Z"
+      "fetched_at": "2026-11-28T14:51:20Z"
     },
     {
       "supplier": "vitality_depot",
@@ -343,14 +343,14 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:41Z"
+      "fetched_at": "2026-11-28T14:51:21Z"
     },
     {
       "supplier": "vitality_depot",
       "supplier_product_id": "3729",
       "supplier_sku": "ZAX-120mlE",
       "name": "Zax's Pain Cream 120 ml Tube",
-      "brand": null,
+      "brand": "Zax's",
       "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/zax-s-pain-cream-120-ml-tube/",
       "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/3729/images/9093/ZAKs__97013.1795672201.450.800.jpg?c=2",
       "retail_cad": 24.95,
@@ -362,7 +362,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:42Z"
+      "fetched_at": "2026-11-28T14:51:22Z"
     },
     {
       "supplier": "vitality_depot",
@@ -381,14 +381,14 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:46Z"
+      "fetched_at": "2026-11-28T14:51:26Z"
     },
     {
       "supplier": "vitality_depot",
       "supplier_product_id": "2517",
       "supplier_sku": "fis-60g",
       "name": "Fisiocrem  SOLUGEL Tube 60 gram",
-      "brand": null,
+      "brand": "Fisiocrem",
       "url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-solugel-tube-60-gram/",
       "image_url": "https://cdn11.bigcommerce.com/s-cvr53/products/2517/images/8842/tube-60g__51882.1794462165.450.800.jpg?c=2",
       "retail_cad": 18.75,
@@ -400,7 +400,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:47Z"
+      "fetched_at": "2026-11-28T14:51:27Z"
     },
     {
       "supplier": "vitality_depot",
@@ -419,7 +419,7 @@
       "categories": [
         "analgesics-and-pain-creams"
       ],
-      "fetched_at": "2026-11-27T13:09:49Z"
+      "fetched_at": "2026-11-28T14:51:28Z"
     }
   ]
 }
