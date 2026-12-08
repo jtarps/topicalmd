@@ -13,12 +13,12 @@
       "image_url": "https://www.orthocanada.com/media/catalog/product/placeholder/default/Placeholder_OC.jpg",
       "retail_cad": 17.95,
       "list_cad": null,
-      "in_stock": false,
+      "in_stock": true,
       "weight_g": null,
       "gtin": null,
       "description": "<div class=\"magezon-builder magezon-builder-preload\"><div class=\"wfxrceq mgz-element mgz-element-row full_width_row\"><div class=\"mgz-element-inner wfxrceq-s\"><div class=\"inner-content mgz-container\"><div class=\"mp2u2eh mgz-element mgz-element-column mgz-col-xs-12\"><div class=\"mgz-element-inner mp2u2eh-s\"><div class=\"b396fi2 mgz-element mgz-child mgz-element-text\"><div class=\"mgz-element-inner b396fi2-s\"><p><span style=\"font-size: 18px;\">Professional-grade topical analgesic gel with 5% menthol th",
       "categories": [],
-      "fetched_at": "2026-12-07T18:00:56Z"
+      "fetched_at": "2026-12-08T17:30:54Z"
     },
     {
       "supplier": "orthocanada",
@@ -35,7 +35,7 @@
       "gtin": null,
       "description": "<div class=\"magezon-builder magezon-builder-preload\"><div class=\"rr9ivq0 mgz-element mgz-element-row full_width_row\"><div class=\"mgz-element-inner rr9ivq0-s\"><div class=\"inner-content mgz-container\"><div class=\"m6lj2s5 mgz-element mgz-element-column mgz-col-xs-12\"><div class=\"mgz-element-inner m6lj2s5-s\"><div class=\"awbi505 mgz-element mgz-child mgz-element-raw_html\"><div class=\"mgz-element-inner awbi505-s\"><!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Fisiocrem offer banner<",
       "categories": [],
-      "fetched_at": "2026-12-07T18:00:58Z"
+      "fetched_at": "2026-12-08T17:30:56Z"
     },
     {
       "supplier": "orthocanada",
@@ -52,7 +52,7 @@
       "gtin": null,
       "description": "Your trusted supplier for Vitarub Massage Cream. We ship anywhere across Canada. Shop now. Call 1-800-561-0310.",
       "categories": [],
-      "fetched_at": "2026-12-07T18:01:00Z"
+      "fetched_at": "2026-12-08T17:30:58Z"
     },
     {
       "supplier": "orthocanada",
@@ -69,7 +69,7 @@
       "gtin": null,
       "description": "Your trusted supplier for Motion Medicine Pain Relief Cream. We ship anywhere across Canada. Shop now. Call 1-800-561-0310.",
       "categories": [],
-      "fetched_at": "2026-12-07T18:01:01Z"
+      "fetched_at": "2026-12-08T17:30:59Z"
     },
     {
       "supplier": "orthocanada",
@@ -86,7 +86,7 @@
       "gtin": null,
       "description": "Your trusted supplier for Epsom Gel Pain Relief. We ship anywhere across Canada. Shop now. Call 1-800-561-0310.",
       "categories": [],
-      "fetched_at": "2026-12-07T18:01:03Z"
+      "fetched_at": "2026-12-08T17:31:01Z"
     },
     {
       "supplier": "orthocanada",
@@ -103,7 +103,7 @@
       "gtin": null,
       "description": "CryoDerm Cold Therapy",
       "categories": [],
-      "fetched_at": "2026-12-07T18:01:05Z"
+      "fetched_at": "2026-12-08T17:31:03Z"
     },
     {
       "supplier": "orthocanada",
@@ -115,12 +115,12 @@
       "image_url": "https://www.orthocanada.com/media/catalog/product/placeholder/default/Placeholder_OC.jpg",
       "retail_cad": 32.95,
       "list_cad": null,
-      "in_stock": false,
+      "in_stock": true,
       "weight_g": null,
       "gtin": null,
       "description": "Your trusted supplier for MuscleCare Maximum Strength Ointment. We ship anywhere across Canada. Shop now. Call 1-800-561-0310.",
       "categories": [],
-      "fetched_at": "2026-12-07T18:01:06Z"
+      "fetched_at": "2026-12-08T17:31:04Z"
     }
   ]
 }
