@@ -1422,7 +1422,7 @@
         "supplier_url": "https://www.orthocanada.com/en/biofreeze-professional-topical-gel",
         "supplier_retail_cad": 17.95,
         "supplier_cost_cad": 17.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -0.96 (-5%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1435,7 +1435,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:54Z",
+          "fetched_at": "2026-12-09T19:48:35Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -0.96 (-5%) too thin — set provider_discount_pct for orthocanada",
@@ -1483,7 +1483,7 @@
         "supplier_url": "https://www.orthocanada.com/en/fisiocrem-pain-relief-cream",
         "supplier_retail_cad": 18.75,
         "supplier_cost_cad": 18.75,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.76 (-9%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1496,7 +1496,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:56Z",
+          "fetched_at": "2026-12-09T19:48:36Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.76 (-9%) too thin — set provider_discount_pct for orthocanada",
@@ -1544,7 +1544,7 @@
         "supplier_url": "https://www.orthocanada.com/en/vitarub-pain-relief-cream",
         "supplier_retail_cad": 30.95,
         "supplier_cost_cad": 30.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1557,7 +1557,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:58Z",
+          "fetched_at": "2026-12-09T19:48:38Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for orthocanada",
@@ -1605,7 +1605,7 @@
         "supplier_url": "https://www.orthocanada.com/en/motion-medicine-pain-relief-cream",
         "supplier_retail_cad": 31.95,
         "supplier_cost_cad": 31.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1618,7 +1618,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:59Z",
+          "fetched_at": "2026-12-09T19:48:40Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for orthocanada",
@@ -1666,7 +1666,7 @@
         "supplier_url": "https://www.orthocanada.com/en/epsomgel-pain-relief",
         "supplier_retail_cad": 23.95,
         "supplier_cost_cad": 23.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1679,7 +1679,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:31:01Z",
+          "fetched_at": "2026-12-09T19:48:41Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for orthocanada",
@@ -1727,7 +1727,7 @@
         "supplier_url": "https://www.orthocanada.com/en/cryoderm-cold-therapy",
         "supplier_retail_cad": 21.95,
         "supplier_cost_cad": 21.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1740,7 +1740,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:31:03Z",
+          "fetched_at": "2026-12-09T19:48:43Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for orthocanada",
@@ -1788,7 +1788,7 @@
         "supplier_url": "https://www.orthocanada.com/en/musclecare-maximum-strength-pain-relief",
         "supplier_retail_cad": 32.95,
         "supplier_cost_cad": 32.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for orthocanada"
       },
       "supplier_offers": [
@@ -1801,7 +1801,7 @@
           "gtin": null,
           "weight_g": null,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:31:04Z",
+          "fetched_at": "2026-12-09T19:48:45Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for orthocanada",
@@ -1849,7 +1849,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/motion-medicine-500ml-jar-tub-hn0d/",
         "supplier_retail_cad": 99.95,
         "supplier_cost_cad": 99.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -5.96 (-6%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -1862,7 +1862,7 @@
           "gtin": "621838880505",
           "weight_g": 544.3,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:29:58Z",
+          "fetched_at": "2026-12-09T19:47:39Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -5.96 (-6%) too thin — set provider_discount_pct for vitality_depot",
@@ -1910,7 +1910,7 @@
         "supplier_url": "https://vitalitydepot.ca/hot-cold-packs/towel-free-5-x-11-hot-cold-pack-by-rapid-aid/",
         "supplier_retail_cad": 16.95,
         "supplier_cost_cad": 16.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -0.96 (-6%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -1923,7 +1923,7 @@
           "gtin": null,
           "weight_g": 362.9,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:29:59Z",
+          "fetched_at": "2026-12-09T19:47:40Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -0.96 (-6%) too thin — set provider_discount_pct for vitality_depot",
@@ -1943,7 +1943,7 @@
           "gtin": null,
           "weight_g": 567.0,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:21Z",
+          "fetched_at": "2026-12-09T19:48:03Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -1991,7 +1991,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/biofreeze-professional-roll-on-3-oz-89-ml/",
         "supplier_retail_cad": 19.95,
         "supplier_cost_cad": 19.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-10%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2004,7 +2004,7 @@
           "gtin": "731124000491",
           "weight_g": 113.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:00Z",
+          "fetched_at": "2026-12-09T19:47:41Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-10%) too thin — set provider_discount_pct for vitality_depot",
@@ -2052,7 +2052,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/biofreeze-professional-gel-4-oz-118-ml-tube/",
         "supplier_retail_cad": 19.95,
         "supplier_cost_cad": 19.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-10%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2065,7 +2065,7 @@
           "gtin": "731124000484",
           "weight_g": 136.1,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:07Z",
+          "fetched_at": "2026-12-09T19:47:48Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-10%) too thin — set provider_discount_pct for vitality_depot",
@@ -2113,7 +2113,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-cold-4-oz-bottle/",
         "supplier_retail_cad": 21.95,
         "supplier_cost_cad": 21.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2126,7 +2126,7 @@
           "gtin": null,
           "weight_g": 136.1,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:08Z",
+          "fetched_at": "2026-12-09T19:47:50Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -2146,7 +2146,7 @@
           "gtin": null,
           "weight_g": 158.8,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:29Z",
+          "fetched_at": "2026-12-09T19:48:10Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -2194,7 +2194,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/biofreeze-professional-gel-pump-bottle-16-oz/",
         "supplier_retail_cad": 65.95,
         "supplier_cost_cad": 65.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -3.96 (-6%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2207,7 +2207,7 @@
           "gtin": "731124000521",
           "weight_g": 521.6,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:09Z",
+          "fetched_at": "2026-12-09T19:47:51Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -3.96 (-6%) too thin — set provider_discount_pct for vitality_depot",
@@ -2255,7 +2255,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-cold-3-oz-roll-on/",
         "supplier_retail_cad": 21.95,
         "supplier_cost_cad": 21.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2268,7 +2268,7 @@
           "gtin": null,
           "weight_g": 136.1,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:13Z",
+          "fetched_at": "2026-12-09T19:47:55Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -2316,7 +2316,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/motion-medicine-120g-tube/",
         "supplier_retail_cad": 31.95,
         "supplier_cost_cad": 31.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2329,7 +2329,7 @@
           "gtin": "621838880994",
           "weight_g": 181.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:14Z",
+          "fetched_at": "2026-12-09T19:47:56Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-6%) too thin — set provider_discount_pct for vitality_depot",
@@ -2377,7 +2377,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-ice-500-ml-pump/",
         "supplier_retail_cad": 44.95,
         "supplier_cost_cad": 44.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -2.96 (-7%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2390,7 +2390,7 @@
           "gtin": null,
           "weight_g": 453.6,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:23Z",
+          "fetched_at": "2026-12-09T19:48:05Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -2.96 (-7%) too thin — set provider_discount_pct for vitality_depot",
@@ -2438,7 +2438,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-heat-4-oz-bottle/",
         "supplier_retail_cad": 20.95,
         "supplier_cost_cad": 20.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2451,7 +2451,7 @@
           "gtin": null,
           "weight_g": 113.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:28Z",
+          "fetched_at": "2026-12-09T19:48:09Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -2499,7 +2499,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-ice-roll-on/",
         "supplier_retail_cad": 24.95,
         "supplier_cost_cad": 24.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2512,7 +2512,7 @@
           "gtin": null,
           "weight_g": 68.0,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:30Z",
+          "fetched_at": "2026-12-09T19:48:12Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot",
@@ -2560,7 +2560,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-dual-action-stick/",
         "supplier_retail_cad": 24.95,
         "supplier_cost_cad": 24.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2573,7 +2573,7 @@
           "gtin": null,
           "weight_g": 90.7,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:32Z",
+          "fetched_at": "2026-12-09T19:48:13Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot",
@@ -2593,7 +2593,7 @@
           "gtin": null,
           "weight_g": 45.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:38Z",
+          "fetched_at": "2026-12-09T19:48:19Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot",
@@ -2641,7 +2641,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-solugel-tube-250-gram/",
         "supplier_retail_cad": 35.95,
         "supplier_cost_cad": 35.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-5%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2654,7 +2654,7 @@
           "gtin": "8420893001618",
           "weight_g": 294.8,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:35Z",
+          "fetched_at": "2026-12-09T19:48:16Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-5%) too thin — set provider_discount_pct for vitality_depot",
@@ -2702,7 +2702,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-700-g-pump/",
         "supplier_retail_cad": 89.95,
         "supplier_cost_cad": 89.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -4.96 (-6%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2715,7 +2715,7 @@
           "gtin": null,
           "weight_g": 793.8,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:39Z",
+          "fetched_at": "2026-12-09T19:48:20Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -4.96 (-6%) too thin — set provider_discount_pct for vitality_depot",
@@ -2763,7 +2763,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-heat-3-oz-roll-on/",
         "supplier_retail_cad": 20.95,
         "supplier_cost_cad": 20.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2776,7 +2776,7 @@
           "gtin": null,
           "weight_g": 113.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:40Z",
+          "fetched_at": "2026-12-09T19:48:21Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -2824,7 +2824,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/zax-s-pain-cream-120-ml-tube/",
         "supplier_retail_cad": 24.95,
         "supplier_cost_cad": 24.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2837,7 +2837,7 @@
           "gtin": null,
           "weight_g": 136.1,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:42Z",
+          "fetched_at": "2026-12-09T19:48:22Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot",
@@ -2885,7 +2885,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/medistik-professional-natural-cold-spray/",
         "supplier_retail_cad": 24.95,
         "supplier_cost_cad": 24.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2898,7 +2898,7 @@
           "gtin": null,
           "weight_g": 45.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:46Z",
+          "fetched_at": "2026-12-09T19:48:26Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-8%) too thin — set provider_discount_pct for vitality_depot",
@@ -2946,7 +2946,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/fisiocrem-solugel-tube-60-gram/",
         "supplier_retail_cad": 18.75,
         "supplier_cost_cad": 18.75,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.76 (-9%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -2959,7 +2959,7 @@
           "gtin": "8420893001601",
           "weight_g": 68.0,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:47Z",
+          "fetched_at": "2026-12-09T19:48:28Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.76 (-9%) too thin — set provider_discount_pct for vitality_depot",
@@ -3007,7 +3007,7 @@
         "supplier_url": "https://vitalitydepot.ca/analgesics-and-pain-creams/cryoderm-magnesium-calming-cream-4-oz-bottle/",
         "supplier_retail_cad": 29.95,
         "supplier_cost_cad": 29.95,
-        "last_synced": "2026-12-08T17:31:05.936574+00:00",
+        "last_synced": "2026-12-09T19:48:47.102319+00:00",
         "disable_reason": "margin -1.96 (-7%) too thin — set provider_discount_pct for vitality_depot"
       },
       "supplier_offers": [
@@ -3020,7 +3020,7 @@
           "gtin": null,
           "weight_g": 113.4,
           "in_stock": true,
-          "fetched_at": "2026-12-08T17:30:48Z",
+          "fetched_at": "2026-12-09T19:48:29Z",
           "manual_cost_cad": null,
           "enabled": false,
           "reason": "margin -1.96 (-7%) too thin — set provider_discount_pct for vitality_depot",
